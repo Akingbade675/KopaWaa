@@ -435,98 +435,6 @@ body.lock { overflow: hidden; }
 .gm-confetti i { position: absolute; top: -12px; width: 8px; height: 13px; border-radius: 2px; animation: fall 1.8s ease-in forwards; }
 @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .8; } }
 
-/* X & O */
-.xo-score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
-.xo-score div { background: #fff; border-radius: 16px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgb(10 40 25 / .05); }
-.xo-score span { display: block; font-size: 11.5px; color: #656665; }
-.xo-score b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.xo-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border: 0; border-radius: 24px; margin: 14px auto 0; width: min(100%, 340px); box-shadow: 0 1px 3px rgb(10 40 25 / .04), 0 7px 22px rgb(10 40 25 / .055); }
-.xo-cell { aspect-ratio: 1; border: 0; border-radius: 16px; background: #f3f7f5; display: grid; place-items: center; padding: 0; }
-.xo-cell svg { width: 62%; height: 62%; }
-.xo-cell.new svg { animation: pop .18s ease-out; }
-.xo-cell:not(:disabled):active { background: #e6efea; }
-.xo-cell.win { background: #e6f2eb; }
-@keyframes pop { from { transform: scale(.5); opacity: 0; } }
-
-/* Ayo */
-.ayo-store { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-top: 14px; font-size: 13px; color: #656665; }
-.ayo-store.top { margin-top: 18px; }
-.ayo-store b { font-size: 24px; font-weight: 700; color: #050404; font-variant-numeric: tabular-nums; }
-.ayo-board { margin-top: 10px; padding: 12px 8px; border-radius: 26px; background: linear-gradient(160deg, #9a6634, #7a4d22); box-shadow: inset 0 2px 0 rgb(255 255 255 / .15), 0 8px 20px rgb(60 30 5 / .25); display: grid; gap: 10px; }
-.ayo-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.ayo-pit { border: 0; background: none; padding: 0; display: grid; justify-items: center; gap: 2px; color: #f6e8cf; }
-.ayo-pit svg { width: 100%; max-width: 54px; aspect-ratio: 1; display: block; }
-.ayo-pit .hole { fill: #5a3714; stroke: rgb(0 0 0 / .25); stroke-width: 1; }
-.ayo-pit .seeds circle { fill: #f3e6cc; stroke: #c9b48f; stroke-width: .5; }
-.ayo-pit span { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ayo-pit.can .hole { stroke: #ffd86b; stroke-width: 2; }
-.ayo-pit.can:active svg { transform: scale(.95); }
-.ayo-pit.hot .hole { fill: #6e461c; }
-.ayo-pit.cap .hole { fill: #b84c00; }
-.ayo-pit:disabled { cursor: default; }
-
-/* Whot */
-.wh-opp { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 16px; font-size: 12.5px; color: #656665; }
-.wh-opp b { color: #050404; }
-.wh-opp .lc { font-style: normal; color: #c0392b; font-weight: 700; }
-.wh-backs { display: flex; height: 50px; }
-.wh-backs i { width: 34px; height: 50px; border-radius: 6px; margin-left: -20px; background: repeating-linear-gradient(45deg, #8e1b2e 0 4px, #a3243a 4px 8px); border: 2px solid #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
-.wh-backs i:first-child { margin-left: 0; }
-.wh-table { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 18px; padding: 18px; border-radius: 26px; background: radial-gradient(circle at 50% 40%, #1f7a4f, #0f5735); box-shadow: inset 0 2px 10px rgb(0 0 0 / .25); }
-.wh-market { position: relative; width: 70px; height: 100px; border: 0; background: none; padding: 0; color: #fff; }
-.wh-market .wh-back { position: absolute; inset: 0; border-radius: 9px; background: repeating-linear-gradient(45deg, #8e1b2e 0 5px, #a3243a 5px 10px); border: 2.5px solid #fff; }
-.wh-market .wh-back + .wh-back { transform: translate(3px, -3px); }
-.wh-market b { position: relative; z-index: 1; font-size: 20px; font-weight: 800; text-shadow: 0 1px 2px rgb(0 0 0 / .4); }
-.wh-market small { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: #e6f2eb; }
-.wh-market:not(:disabled) .wh-back + .wh-back { box-shadow: 0 0 0 3px #ffd86b; }
-.wh-pile { position: relative; display: grid; justify-items: center; }
-.wh-need { position: absolute; bottom: -26px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 11px; font-weight: 700; color: #fff; background: #8e1b2e; border-radius: 999px; padding: 3px 9px 3px 5px; }
-.wh-need svg { width: 14px; height: 14px; fill: #fff; }
-.wh-card { position: relative; flex: none; width: 62px; height: 88px; padding: 0; border: 1px solid #e2d9d9; border-radius: 9px; background: #fffdf9; color: #8e1b2e; display: grid; place-items: center; box-shadow: 0 2px 4px rgb(0 0 0 / .12); transition: transform .15s; }
-.wh-card.top { width: 74px; height: 104px; }
-.wh-card.flash { animation: pop .25s ease-out; }
-.wh-shape { width: 62%; fill: #8e1b2e; }
-.wh-n { position: absolute; font-size: 12px; font-weight: 800; line-height: 1; }
-.wh-n.tl { top: 5px; left: 6px; }
-.wh-n.br { bottom: 5px; right: 6px; transform: rotate(180deg); }
-.wh-n.big { position: static; font-size: 20px; margin-top: -6px; }
-.wh-w { font-family: var(--title-font); font-weight: 800; font-size: 12px; letter-spacing: .5px; margin-top: 12px; }
-.wh-card:has(.wh-w) { align-content: center; gap: 4px; }
-.wh-hand .wh-card.can { transform: translateY(-8px); border-color: #2b895c; box-shadow: 0 0 0 2px #2b895c, 0 4px 8px rgb(0 0 0 / .12); }
-.wh-hand .wh-card.no { opacity: .55; }
-.wh-handhead { display: flex; justify-content: space-between; margin-top: 16px; font-size: 12.5px; color: #656665; }
-.wh-handhead b { color: #050404; }
-.wh-hand { display: flex; gap: 7px; overflow-x: auto; padding: 14px 2px 8px; margin: 0 -15px; padding-left: 15px; padding-right: 15px; scrollbar-width: none; }
-.wh-hand::-webkit-scrollbar { display: none; }
-.wh-choose { margin-top: 12px; background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 7px 22px rgb(10 40 25 / .08); }
-.wh-choose p { text-align: center; font-size: 13px; font-weight: 600; }
-.wh-choose div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
-.wh-choose button { border: 1px solid #ead6da; border-radius: 12px; background: #fffdf9; padding: 8px 2px 6px; display: grid; justify-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; color: #8e1b2e; }
-.wh-choose svg { width: 26px; height: 26px; fill: #8e1b2e; }
-
-/* Ludo */
-.ld-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; }
-.ld-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; color: #656665; box-shadow: 0 1px 3px rgb(0 0 0 / .06); }
-.ld-chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
-.ld-chip b { color: #050404; font-variant-numeric: tabular-nums; }
-.ld-chip.on { color: #050404; box-shadow: 0 0 0 2px var(--c); }
-.ld-wrap { margin: 12px auto 0; width: min(100%, 384px); padding: 6px; background: #fff; border-radius: 18px; box-shadow: 0 1px 3px rgb(10 40 25 / .05), 0 7px 22px rgb(10 40 25 / .07); }
-.ld-board { display: block; width: 100%; height: auto; }
-.lt.can { cursor: pointer; }
-.lt .ring { fill: none; stroke-width: .12; animation: ldpulse 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes ldpulse { 50% { transform: scale(1.18); opacity: .5; } }
-.ld-hit { fill: none; stroke: #b84c00; stroke-width: .14; animation: ldhit .65s ease-out forwards; transform-box: fill-box; transform-origin: center; }
-@keyframes ldhit { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
-.ld-bar { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
-.ld-bar .gm-status { flex: 1; text-align: left; margin: 0; }
-.ld-die { width: 64px; height: 64px; flex: none; border-radius: 16px; border: 0; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .12), inset 0 0 0 2px var(--c); padding: 9px; display: grid; place-items: center; }
-.ld-die svg { width: 100%; height: 100%; fill: #1b1b1b; }
-.ld-die span { font-size: 13px; font-weight: 700; color: var(--c); }
-.ld-die.go { background: var(--c); animation: nudge 1.2s ease-in-out infinite; }
-.ld-die.go svg { fill: #fff; }
-.ld-die.go span { color: #fff; }
-.ld-die.rolling svg { animation: spin .3s linear infinite; }
-
 
 /* Games: opponents, rank, challenges, rewards */
 .gm-head-r { display: flex; gap: 8px; }
@@ -749,6 +657,195 @@ html[data-theme="dark"] .ld-chip.on { color: var(--fg); }
 html[data-theme="dark"] .ld-wrap { background: var(--card); }
 html[data-theme="dark"] .ld-die { box-shadow: 0 2px 6px rgb(0 0 0 / .4), inset 0 0 0 2px var(--c); }
 html[data-theme="dark"] .layer { box-shadow: 0 -10px 30px rgb(0 0 0 / .5); }
+
+/* ===== Game tables (X & O, Ayo, Whot!, Ludo) ===== */
+.gm-banner { width: fit-content; max-width: 100%; min-height: 34px; margin: 12px auto 0; padding: 7px 16px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 13.5px; font-weight: 600; line-height: 20px; text-align: center; box-shadow: 0 1px 3px rgb(10 40 25 / .08); }
+.gm-banner.me { background: var(--primary); color: #fff; }
+.gm-last { min-height: 36px; margin-top: 8px; text-align: center; font-size: 12.5px; line-height: 18px; color: var(--fg); }
+.gm-last span { margin-right: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+.gm-hint { margin-top: 2px; }
+.gm-stamp { position: fixed; left: 50%; top: 40%; z-index: 30; pointer-events: none; padding: 10px 22px; border-radius: 16px; background: #0c2417; color: #fff; font-family: var(--title-font); font-size: 25px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; box-shadow: 0 12px 30px rgb(0 0 0 / .3), inset 0 0 0 2px rgb(255 255 255 / .25); transform: translate(-50%, -50%) rotate(-4deg); animation: stamp 1.5s ease-out both; animation-delay: var(--t, 0ms); }
+.gm-stamp.ok { background: #0d6c3f; }
+.gm-stamp.bad { background: #b3261e; }
+@keyframes stamp {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(2.2); }
+  12% { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(.94); }
+  18%, 82% { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -62%) rotate(-4deg) scale(1.04); }
+}
+.op-bar.act .op-av { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #e3b324; }
+.op-say.dots { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 13px 14px; }
+.op-say.dots i { width: 6px; height: 6px; border-radius: 50%; background: #8a8c8b; animation: dots 1s ease-in-out infinite; }
+.op-say.dots i:nth-child(2) { animation-delay: .15s; }
+.op-say.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dots { 0%, 60%, 100% { transform: none; opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+/* X & O */
+.xo-score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.xo-score div { background: #fff; border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: 0 1px 3px rgb(10 40 25 / .05); }
+.xo-score div.on { box-shadow: 0 0 0 2px #2b895c; }
+.xo-score span { display: block; font-size: 11.5px; color: #656665; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xo-score b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.xo-board { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border: 0; border-radius: 24px; margin: 12px auto 0; width: min(100%, 340px); box-shadow: 0 1px 3px rgb(10 40 25 / .04), 0 7px 22px rgb(10 40 25 / .055); }
+.xo-cell { aspect-ratio: 1; border: 0; border-radius: 16px; background: #f3f7f5; display: grid; place-items: center; padding: 0; }
+.xo-cell svg { width: 62%; height: 62%; fill: none; }
+.xo-cell path { stroke: #0d6d3f; stroke-width: 5; stroke-linecap: round; }
+.xo-cell circle { stroke: #c4561a; stroke-width: 5; stroke-linecap: round; }
+.xo-cell svg.draw path, .xo-cell svg.draw circle { animation: xodraw .26s ease-out both; animation-delay: var(--t); }
+.xo-cell svg.draw path + path { animation-delay: calc(var(--t) + .22s); }
+.xo-cell svg.draw circle { animation-duration: .45s; }
+@keyframes xodraw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.xo-cell:not(:disabled):active { background: #e6efea; }
+.xo-cell.last { box-shadow: inset 0 0 0 2px #cfdcd5; }
+.xo-cell.pick { box-shadow: inset 0 0 0 3px #c4561a; animation: nudge .75s ease-in-out infinite; }
+.xo-cell.win { background: #e6f2eb; }
+.xo-strike { position: absolute; left: 10px; top: 10px; width: calc(100% - 20px); height: calc(100% - 20px); pointer-events: none; }
+.xo-strike line { stroke: #0c2417; stroke-width: .1; stroke-linecap: round; }
+.xo-strike.draw line { animation: xodraw .5s ease-out both; animation-delay: calc(var(--t) + .35s); }
+
+/* Ayo */
+.ayo-side { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.ayo-side b { font-size: 22px; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
+.ayo-side.on span { color: var(--code); font-weight: 700; }
+.ayo-board { margin-top: 8px; padding: 10px 8px; border-radius: 26px; display: grid; gap: 6px;
+  background: repeating-linear-gradient(92deg, rgb(0 0 0 / .06) 0 2px, transparent 2px 9px), repeating-linear-gradient(87deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 14px), linear-gradient(160deg, #a46e3a, #7a4d22 60%, #68401a);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .18), inset 0 -3px 0 rgb(0 0 0 / .2), 0 10px 22px rgb(60 30 5 / .28); }
+.ayo-tray svg { display: block; width: 100%; height: auto; }
+.ayo-tray.pop { animation: nudge .55s ease-out 1 both; animation-delay: var(--t, 0ms); }
+.ayo-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.ayo-pit { position: relative; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.ayo-pit .n { font-size: 12.5px; font-weight: 800; line-height: 16px; color: #ffd58a; font-variant-numeric: tabular-nums; }
+.ayo-row.bot .n { order: 2; }
+.ayo-pit svg { width: 100%; max-width: 56px; aspect-ratio: 1; display: block; overflow: visible; }
+.ayo-pit .rim { fill: none; stroke: rgb(0 0 0 / .3); stroke-width: 1; }
+.ayo-pit.can .rim { stroke: #ffd86b; stroke-width: 2; }
+.ayo-pit.path .rim { stroke: #fff; stroke-opacity: .7; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ayo-pit.sel .rim { stroke: #fff; stroke-opacity: 1; stroke-width: 3; stroke-dasharray: none; }
+.ayo-pit.from .rim { stroke: #fff; stroke-width: 2.6; }
+.ayo-pit.hot .rim { stroke: #ffe9a8; stroke-width: 2.6; }
+.ayo-pit.land .rim { stroke: #7fe0a8; stroke-opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
+.ayo-pit.cap .rim { stroke: #ff6b4a; stroke-opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
+.ayo-pit.can:active svg { transform: scale(.95); }
+.ayo-pit .drop { transform-box: fill-box; transform-origin: center; animation: seeddrop .32s ease-out both; animation-delay: var(--t); }
+@keyframes seeddrop { from { transform: translateY(-9px) scale(1.8); opacity: 0; } }
+.ayo-pit:disabled { cursor: default; }
+.ayo-hand { position: absolute; left: 50%; top: 50%; z-index: 2; width: 30px; height: 30px; margin: -40px 0 0 -15px; border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%; background: #fff7e3; border: 2px solid #3b2410; color: #3b2410; display: grid; place-items: center; font-size: 13px; font-weight: 800; box-shadow: 0 6px 10px rgb(0 0 0 / .4); pointer-events: none; }
+.ayo-hand::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -5px; border: 5px solid transparent; border-top-color: #3b2410; border-bottom: 0; }
+.ayo-pit em { position: absolute; left: 50%; top: -22px; z-index: 2; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px; background: #fff; color: #3b2410; font-style: normal; font-size: 10.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 6px rgb(0 0 0 / .3); pointer-events: none; }
+
+/* Whot */
+.wh-felt { position: relative; margin-top: 12px; padding: 14px 12px 12px; border-radius: 26px; display: grid; justify-items: center; gap: 6px; background: radial-gradient(circle at 50% 38%, #24905c, #0f5735 78%); box-shadow: inset 0 0 0 5px #0b4429, inset 0 4px 16px rgb(0 0 0 / .35), 0 8px 20px rgb(10 40 25 / .18); }
+.wh-back { display: grid; place-items: center; border-radius: 6px; border: 2px solid #fff; background: radial-gradient(circle at 50% 50%, #a3243a, #7d1627); box-shadow: 0 1px 3px rgb(0 0 0 / .3), inset 0 0 0 1.5px #8e1b2e, inset 0 0 0 2.5px rgb(255 255 255 / .35); overflow: hidden; }
+.wh-back em { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 9px; color: #fff; transform: rotate(180deg); }
+.wh-fan { display: flex; justify-content: center; height: 62px; padding-top: 4px; }
+.wh-fan i { position: relative; flex: none; width: 36px; height: 52px; margin-left: -19px; }
+.wh-fan i:first-child { margin-left: 0; }
+.wh-fan .wh-back { position: absolute; inset: 0; transform-origin: 50% 190%; transform: rotate(calc(var(--k) * 3.6deg)); }
+.wh-oppn { font-size: 12px; color: #d5eadf; }
+.wh-oppn b { color: #fff; }
+.wh-oppn .lc { font-style: normal; font-weight: 700; color: #ffd86b; }
+.wh-mid { display: flex; justify-content: center; align-items: center; gap: 30px; padding: 12px 0 4px; }
+.wh-market { position: relative; width: 70px; height: 98px; border: 0; background: none; padding: 0; color: #fff; }
+.wh-market .wh-back { position: absolute; inset: 0; border-radius: 9px; border-width: 2.5px; }
+.wh-market .wh-back em { font-size: 15px; }
+.wh-market .wh-back + .wh-back { transform: translate(3px, -3px); }
+.wh-market b { position: absolute; right: -10px; top: -12px; z-index: 1; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 999px; background: #0c2417; border: 2px solid #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.wh-market small { position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: #d5eadf; }
+.wh-market.must { animation: nudge .9s ease-in-out infinite; }
+.wh-market.must .wh-back + .wh-back { box-shadow: 0 0 0 3px #ffd86b; }
+.wh-market.cue .wh-back + .wh-back { box-shadow: 0 0 0 3px #fff; }
+.wh-pile { display: grid; }
+.wh-match { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; margin-top: 20px; padding: 4px 12px; border-radius: 999px; background: rgb(0 0 0 / .3); color: #e6f2eb; font-size: 12.5px; }
+.wh-match svg { width: 17px; height: 17px; fill: #fff; flex: none; }
+.wh-match b { color: #fff; font-weight: 800; }
+.wh-match b.num { min-width: 22px; height: 22px; padding: 0 4px; border-radius: 6px; background: #fffdf9; color: #8e1b2e; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.wh-match.pop { animation: saypop .4s cubic-bezier(.3, 1.4, .5, 1); background: #8e1b2e; }
+.wh-card { position: relative; flex: none; width: 62px; height: 88px; padding: 0; border: 1px solid #e2d9d9; border-radius: 9px; background: #fffdf9; color: #8e1b2e; display: grid; place-items: center; box-shadow: 0 2px 4px rgb(0 0 0 / .2); transition: transform .15s, opacity .15s; }
+.wh-card:disabled { color: #8e1b2e; }
+.wh-card.top { width: 74px; height: 104px; box-shadow: 0 4px 10px rgb(0 0 0 / .3); }
+.wh-shape { width: 56%; fill: #8e1b2e; }
+.wh-n { position: absolute; display: grid; justify-items: center; gap: 1px; font-size: 12.5px; font-weight: 800; line-height: 1; }
+.wh-n svg { width: 9px; height: 9px; fill: #8e1b2e; }
+.wh-n.tl { top: 5px; left: 5px; }
+.wh-n.br { bottom: 5px; right: 5px; transform: rotate(180deg); }
+.wh-card.top .wh-n { font-size: 14px; }
+.wh-w { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 18px; transform: rotate(-20deg); }
+.wh-choose { position: absolute; inset: 0; z-index: 3; border-radius: 26px; padding: 16px 12px; background: rgb(6 40 24 / .93); display: grid; align-content: center; gap: 12px; margin: 0; box-shadow: none; animation: fadein .2s ease-out; }
+.wh-choose p { text-align: center; font-size: 14px; font-weight: 700; color: #fff; }
+.wh-choose div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0; }
+.wh-choose button { border: 1px solid #ead6da; border-radius: 12px; background: #fffdf9; padding: 12px 2px 8px; display: grid; justify-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; color: #8e1b2e; }
+.wh-choose svg { width: 28px; height: 28px; fill: #8e1b2e; }
+.wh-slot { display: flex; gap: 8px; height: 50px; margin-top: 4px; }
+.wh-lc, .wh-catch { position: relative; overflow: hidden; display: block; flex: 1; width: auto; height: 50px; margin: 0; border: 0; border-radius: 999px; font-size: 15px; font-weight: 800; letter-spacing: .3px; }
+.wh-lc { background: #c0392b; color: #fff; box-shadow: 0 6px 16px rgb(192 57 43 / .35); animation: nudge .9s ease-in-out infinite; }
+.wh-lc i { position: absolute; left: 0; bottom: 0; width: 100%; height: 6px; background: #fff; opacity: .85; transform-origin: left; animation: lcbar 5s linear both; animation-delay: var(--t); }
+@keyframes lcbar { to { transform: scaleX(0); } }
+.wh-catch { background: #fcf6e3; color: #8a5a00; border: 1.5px solid #e9cf7c; font-size: 13px; animation: nudge 1.1s ease-in-out infinite; }
+.wh-handhead { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12.5px; color: #656665; }
+.wh-handhead b { color: #050404; }
+.wh-hand { display: flex; overflow-x: auto; margin: 0; padding: 14px 4px 8px; scrollbar-width: none; }
+.wh-hand::-webkit-scrollbar { display: none; }
+.wh-hand .wh-card { margin-left: clamp(-26px, calc((100% - var(--n) * 62px - 4px) / var(--m)), 8px); }
+.wh-hand .wh-card:first-child { margin-left: auto; }
+.wh-hand .wh-card:last-child { margin-right: auto; }
+.wh-hand .wh-card.can { transform: translateY(-9px); border-color: #2b895c; box-shadow: 0 0 0 2px #2b895c, 0 6px 10px rgb(0 0 0 / .18); }
+.wh-hand .wh-card.no { opacity: .55; }
+
+/* Ludo */
+.ld-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
+.ld-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 600; color: #656665; box-shadow: 0 1px 3px rgb(0 0 0 / .06); }
+.ld-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.ld-chip b { color: #050404; font-variant-numeric: tabular-nums; }
+.ld-chip.on { color: #050404; box-shadow: 0 0 0 2.5px var(--c); }
+.ld-wrap { margin: 12px auto 0; width: min(100%, 384px); padding: 6px; background: #fff; border-radius: 20px; box-shadow: 0 1px 3px rgb(10 40 25 / .05), 0 7px 22px rgb(10 40 25 / .09); }
+.ld-board { display: block; width: 100%; height: auto; overflow: visible; }
+.lt.can { cursor: pointer; }
+.lt .ring { fill: none; stroke-width: .13; animation: ldpulse 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ldpulse { 50% { transform: scale(1.18); opacity: .5; } }
+.ld-tgt { fill: rgb(255 255 255 / .55); stroke-width: .1; stroke-dasharray: .2 .13; }
+.ld-hit { fill: none; stroke: #d92d2d; stroke-width: .16; animation: ldhit .8s ease-out both; animation-delay: var(--t); transform-box: fill-box; transform-origin: center; }
+@keyframes ldhit { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.ld-bar { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-bottom: 14px; }
+.ld-txt { flex: 1; min-width: 0; }
+.ld-txt .gm-banner { margin: 0; }
+.ld-txt .gm-last { text-align: left; padding-left: 4px; min-height: 36px; }
+.ld-tray { position: relative; flex: none; width: 86px; height: 86px; padding: 0; border: 0; border-radius: 24px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #24905c, #0f5735); box-shadow: inset 0 3px 10px rgb(0 0 0 / .4), 0 0 0 3px var(--c); }
+.ld-tray.go { animation: nudge 1.2s ease-in-out infinite; }
+.ld-tray small { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; color: var(--fg); }
+.die3 { position: relative; display: block; width: 46px; height: 46px; perspective: 260px; }
+.die-sh { position: absolute; left: 4%; right: 4%; bottom: -10px; height: 9px; border-radius: 50%; background: rgb(0 0 0 / .45); filter: blur(3px); }
+.cube { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(34deg) rotateZ(-30deg) rotateX(var(--rx)) rotateY(var(--ry)); }
+.cube.roll { animation: dieroll 1.15s linear both; animation-delay: var(--t, 0ms); }
+.cube i { position: absolute; inset: 0; border-radius: 8px; padding: 6px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); background: linear-gradient(145deg, #fff, #ebe5d6); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12), inset 0 -3px 6px rgb(0 0 0 / .1); }
+.cube i b { place-self: center; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #555, #111); }
+.cube .f1 b { width: 12px; height: 12px; background: radial-gradient(circle at 35% 30%, #ef6a5e, #9c1c16); }
+.cube .f1 { transform: translateZ(23px); }
+.cube .f6 { transform: rotateY(180deg) translateZ(23px); }
+.cube .f3 { transform: rotateY(90deg) translateZ(23px); }
+.cube .f4 { transform: rotateY(-90deg) translateZ(23px); }
+.cube .f5 { transform: rotateX(90deg) translateZ(23px); }
+.cube .f2 { transform: rotateX(-90deg) translateZ(23px); }
+@keyframes dieroll {
+  0%   { transform: translate(-96px, -78px) rotateX(34deg) rotateZ(-30deg) rotateX(calc(var(--rx) + 1080deg)) rotateY(calc(var(--ry) + 720deg)); animation-timing-function: ease-in; }
+  45%  { transform: translate(-24px, 5px) rotateX(34deg) rotateZ(-30deg) rotateX(calc(var(--rx) + 400deg)) rotateY(calc(var(--ry) + 270deg)); animation-timing-function: ease-out; }
+  60%  { transform: translate(-10px, -20px) rotateX(34deg) rotateZ(-30deg) rotateX(calc(var(--rx) + 190deg)) rotateY(calc(var(--ry) + 120deg)); animation-timing-function: ease-in; }
+  75%  { transform: translate(-3px, 3px) rotateX(34deg) rotateZ(-30deg) rotateX(calc(var(--rx) + 55deg)) rotateY(calc(var(--ry) + 30deg)); animation-timing-function: ease-out; }
+  86%  { transform: translate(0, -7px) rotateX(34deg) rotateZ(-30deg) rotateX(calc(var(--rx) + 14deg)) rotateY(calc(var(--ry) + 8deg)); animation-timing-function: ease-in; }
+  100% { transform: translate(0, 0) rotateX(34deg) rotateZ(-30deg) rotateX(var(--rx)) rotateY(var(--ry)); }
+}
+
+/* Game tables: dark mode */
+html[data-theme="dark"] .gm-banner { box-shadow: none; }
+html[data-theme="dark"] .xo-score div.on { box-shadow: 0 0 0 2px #2b895c; }
+html[data-theme="dark"] .xo-cell.last { box-shadow: inset 0 0 0 2px #34453b; }
+html[data-theme="dark"] .xo-cell.pick { box-shadow: inset 0 0 0 3px #f0a05a; }
+html[data-theme="dark"] .xo-strike line { stroke: #f1f5f3; }
+html[data-theme="dark"] .wh-choose { background: rgb(6 40 24 / .95); }
+html[data-theme="dark"] .wh-choose p { color: #fff; }
+html[data-theme="dark"] .wh-handhead { color: var(--muted); }
+html[data-theme="dark"] .ld-chip.on { box-shadow: 0 0 0 2.5px var(--c); }
+html[data-theme="dark"] .op-bar.act .op-av { box-shadow: 0 0 0 2px #0b120e, 0 0 0 5px #e3b324; }
+html[data-theme="dark"] .gm-stamp { box-shadow: 0 12px 30px rgb(0 0 0 / .6), inset 0 0 0 2px rgb(255 255 255 / .25); }
 </style>
 <script>
 /* Theme: follow the phone's light/dark setting (set before first paint to avoid a flash). */
@@ -1271,13 +1368,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* =================== GAMES (play against the computer) =================== */
   const GMETA = {
     ludo: { name: "Ludo", line: "Race your seeds home. Roll a 6 to come out and knock rivals back to base.", art: "ludo",
-      rules: ["Roll a 6 to bring a seed out of base.", "Land on a rival to send it back to base. Starred and start squares are safe.", "A 6, a capture or getting a seed home gives you another roll.", "Get all your seeds into the middle first to win."],
+      rules: ["Roll a 6 to bring a seed out of base. A dashed ring shows where each seed would land.", "Land on a rival to send it back to base. Starred and start squares are safe.", "A 6, a capture or getting a seed home gives you another roll.", "Get all your seeds into the middle first to win."],
       opts: { opp: { label: "Opponents", choices: [[1, "1 rival"], [3, "3 rivals"]], def: 1 }, seeds: { label: "Seeds each", choices: [[2, "2 · quick"], [4, "4 · classic"]], def: 2 } } },
     whot: { name: "Whot!", line: "The Naija card game. Match shape or number, and empty your hand first.", art: "whot",
-      rules: ["Play a card that matches the top card's shape or number. Whot (20) goes on anything.", "1 Hold on · 8 Suspension: play again.", "2 Pick two · 5 Pick three · 14 General market: your rival draws, then you play again.", "Whot 20: call the shape your rival must play.", "Down to one card? Tap ‘Last card!’ before your rival plays, or you pick two. If your rival forgets to call it, catch them!", "No card to play? Go to market. First to finish wins. If the market runs dry, the lowest hand count wins (stars count double)."],
+      rules: ["Play a card that matches the top card's shape or number. Whot (20) goes on anything.", "1 Hold on · 8 Suspension: play again.", "2 Pick two · 5 Pick three · 14 General market: your rival draws, then you play again.", "Whot 20: call the shape your rival must play.", "Down to one card? Tap ‘Last card!’ before the timer on the button runs out, or you pick two. If your rival forgets to call it, catch them!", "No card to play? Go to market. First to finish wins. If the market runs dry, the lowest hand count wins (stars count double)."],
       opts: { deal: { label: "Cards to start", choices: [[5, "5 cards"], [6, "6 cards"]], def: 6 } } },
     ayo: { name: "Ayo", line: "Sow seeds round the board and capture 2s and 3s on your rival's side.", art: "ayo",
-      rules: ["Tap one of your pits (bottom row) to sow its seeds anticlockwise, one per pit.", "If your last seed makes 2 or 3 in a rival pit, you capture them, plus any 2s and 3s just before it.", "You must leave your rival something to play if you can.", "First to 25 seeds wins."],
+      rules: ["Tap one of your pits (bottom row) to preview the move, then tap it again to sow its seeds anticlockwise, one per pit.", "If your last seed makes 2 or 3 in a rival pit, you capture them, plus any 2s and 3s just before it.", "You must leave your rival something to play if you can.", "First to 25 seeds wins."],
       opts: { first: { label: "Who starts", choices: [["you", "You"], ["cpu", "Your rival"]], def: "you" } } },
     xo: { name: "X & O", line: "Three in a row. Quick rounds, running score.", art: "xo",
       rules: ["You are X. Get three in a row across, down or corner to corner.", "Who goes first swaps every round.", "On Hard the computer never loses. A draw is a good result."],
@@ -1347,35 +1444,52 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     gLater(() => { if (G.say === s) { G.say = null; gDraw(); } }, 2800);
   }
   function opBar() {
-    const s = G.say, c = s ? s.c : G.cast, fresh = s && s.fresh; if (s) s.fresh = false;
-    return `<div class="op-bar">${avatar(c)}<div class="op-t"><b>${c.name}</b><span>${c.role}</span></div>${s ? `<div class="op-say${fresh ? " pop" : ""}">${s.text}</div>` : ""}</div>`;
+    const s = G.say, c = s ? s.c : (G.thinking && G.thinkCast) || G.cast, fresh = s && s.fresh; if (s) s.fresh = false;
+    return `<div class="op-bar${G.thinking ? " act" : ""}">${avatar(c)}<div class="op-t"><b>${c.name}</b><span>${c.role}</span></div>${s ? `<div class="op-say${fresh ? " pop" : ""}">${s.text}</div>` : G.thinking ? `<div class="op-say dots" aria-label="${c.name} is thinking"><i></i><i></i><i></i></div>` : ""}</div>`;
   }
 
-  /* ---- Sound: small synthesised effects (no files), remembered on/off ---- */
-  const SND = { on: loadJ("nysc-sound", true), ctx: null };
-  function sfx(name) {
+  /* ---- Sound: a small synthesised kit (no files): wooden knocks, a hand drum, balafon bars, a shaker and card swishes ---- */
+  const SND = { on: loadJ("nysc-sound", true), ctx: null, out: null, noise: null };
+  function sfx(name, n = 0) {
     if (!SND.on) return;
     try {
       const c = SND.ctx || (SND.ctx = new (window.AudioContext || window.webkitAudioContext)());
       if (c.state === "suspended") c.resume();
-      const t = c.currentTime + .01;
-      const tone = (f, d, type = "sine", v = .14, at = 0, f2) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + at + d); g.gain.setValueAtTime(.0001, t + at); g.gain.exponentialRampToValueAtTime(v, t + at + .012); g.gain.exponentialRampToValueAtTime(.0001, t + at + d); o.connect(g); g.connect(c.destination); o.start(t + at); o.stop(t + at + d + .03); };
-      const noise = (d, v = .2, at = 0, hp = 900) => { const n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = "highpass"; f.frequency.value = hp; g.gain.value = v; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + at); };
+      if (!SND.out) { const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; const m = c.createGain(); m.gain.value = .9; m.connect(comp); comp.connect(c.destination); SND.out = m; }
+      if (!SND.noise) { const len = c.sampleRate, b = c.createBuffer(1, len, len), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1; SND.noise = b; }
+      const out = SND.out, t = c.currentTime + .015, r = x => Math.random() * x;
+      const env = (v, at, d, a = .004) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, t + at); g.gain.exponentialRampToValueAtTime(v, t + at + a); g.gain.exponentialRampToValueAtTime(.0001, t + at + d); g.connect(out); return g; };
+      const osc = (f, d, v, at = 0, to = 0, type = "sine") => { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t + at); if (to) o.frequency.exponentialRampToValueAtTime(to, t + at + d); o.connect(env(v, at, d)); o.start(t + at); o.stop(t + at + d + .05); };
+      const noise = (d, v, at = 0, type = "bandpass", f = 2000, q = 1, to = 0) => { const s = c.createBufferSource(), fl = c.createBiquadFilter(); s.buffer = SND.noise; s.loop = true; fl.type = type; fl.frequency.setValueAtTime(f, t + at); if (to) fl.frequency.exponentialRampToValueAtTime(to, t + at + d); fl.Q.value = q; s.connect(fl); fl.connect(env(v, at, d, .002)); s.start(t + at, r(.8)); s.stop(t + at + d + .05); };
+      /* instruments */
+      const knock = (f, v = .3, at = 0) => { noise(.045, v, at, "bandpass", f, 9); osc(f * .42, .06, v * .5, at, f * .3); };
+      const drum = (f, v = .4, at = 0, bend = .6, d = .22) => { osc(f, d, v, at, f * bend); noise(.03, v * .35, at, "lowpass", 900, .7); };
+      const bar = (f, v = .22, at = 0, d = .42) => { osc(f, d, v, at); osc(f * 4, d * .22, v * .3, at); osc(f * 9.2, .05, v * .12, at); noise(.012, v * .5, at, "bandpass", 2600, 2); };
+      const shake = (v = .16, at = 0, d = .09) => noise(d, v, at, "highpass", 5200, .8);
+      const swish = (v = .22, at = 0, d = .13) => noise(d, v, at, "bandpass", 2600, 1.2, 700);
+      const P = [392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
       ({
-        dice: () => { for (let k = 0; k < 5; k++) noise(.035, .22, k * .055, 1400 + k * 200); },
-        hop: () => tone(640, .05, "triangle", .07),
-        seed: () => tone(1150 + rnd(350), .035, "sine", .05),
-        card: () => noise(.07, .28, 0, 2200),
-        place: () => tone(740, .07, "triangle", .09),
-        capture: () => { tone(520, .2, "square", .05, 0, 170); noise(.06, .15, .02, 600); },
-        home: () => [523, 659, 784].forEach((f, i) => tone(f, .12, "triangle", .09, i * .07)),
-        special: () => tone(880, .1, "square", .045, 0, 440),
-        bubble: () => tone(900, .06, "sine", .04, 0, 1300),
-        warn: () => { tone(330, .14, "sawtooth", .05); tone(330, .14, "sawtooth", .05, .18); },
-        win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .2, "triangle", .1, i * .1)),
-        lose: () => [392, 330, 262].forEach((f, i) => tone(f, .26, "sine", .09, i * .15)),
-        draw: () => [440, 440].forEach((f, i) => tone(f, .14, "sine", .07, i * .16)),
-        level: () => [523, 784, 1047, 784, 1047, 1568].forEach((f, i) => tone(f, .16, "triangle", .1, i * .09))
+        dice: () => { for (let k = 0; k < 8; k++) knock(1900 + r(1400), .14 + r(.1), k * .055 + r(.02)); [[.52, .42], [.86, .26], [1.08, .14]].forEach(([at, v]) => { knock(2100 + r(500), v, at); drum(170, v * .7, at, .7, .09); }); },
+        hop: () => knock(820 + Math.min(n, 6) * 45, .24),
+        seed: () => { knock(2300 + r(700), .2); drum(210, .1, 0, .7, .07); },
+        scoop: () => [0, .07, .15].forEach(at => shake(.14, at, .07)),
+        collect: () => { [0, .05, .1, .16].forEach(at => knock(2000 + r(900), .16, at)); bar(P[4], .14, .2); },
+        card: () => { swish(.2); noise(.035, .32, .11, "lowpass", 1100, .7); drum(140, .14, .11, .7, .06); },
+        draw: () => swish(.15, 0, .16),
+        place: () => { noise(.11, .16, 0, "bandpass", 3400, 3, 2200); bar(P[2], .1, .06, .25); },
+        tick: () => knock(1500, .14),
+        tap: () => knock(1200, .12),
+        capture: () => { drum(150, .5, 0, .45, .3); shake(.2, .02, .12); bar(P[3], .16, .12); bar(P[1], .16, .24); },
+        home: () => [2, 4, 5, 7].forEach((k, i) => bar(P[k], .18, i * .09)),
+        special: () => { drum(260, .4, 0, 1.5, .16); drum(330, .4, .17, .7, .24); },
+        lastcard: () => { knock(2400, .2); knock(2400, .2, .09); bar(P[7], .18, .18); },
+        bubble: () => osc(520, .07, .05, 0, 880),
+        turn: () => { bar(P[4], .11); bar(P[6], .11, .11); },
+        warn: () => { drum(120, .5, 0, .6, .25); drum(100, .5, .24, .6, .32); },
+        win: () => { [2, 3, 4, 5, 6, 7].forEach((k, i) => bar(P[k], .2, i * .085)); [P[2], P[4], P[5], P[7]].forEach(f => bar(f, .16, .62, .9)); [0, .17, .34, .62, .7, .78].forEach(at => shake(.14, at)); drum(130, .4, .62, .6, .3); },
+        lose: () => { [4, 2, 0].forEach((k, i) => bar(P[k] / 2, .2, i * .22, .6)); drum(90, .35, .66, .6, .4); },
+        draw: () => { bar(P[2], .16); bar(P[2], .16, .2); },
+        level: () => { [2, 4, 5, 7, 5, 7].forEach((k, i) => bar(P[k] * (i > 3 ? 2 : 1), .18, i * .09)); [0, .18, .36, .54].forEach(at => shake(.14, at)); }
       })[name]?.();
     } catch (_) {}
   }
@@ -1503,36 +1617,79 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <button class="btn primary block" type="button" data-gm="start" style="border-radius:999px;height:50px">Start game</button>`);
   }
 
-  /* ---------- Shared game frame ---------- */
+  /* ---------- Shared game frame ----------
+     One fixed, unhurried pace for every game (no speed setting). Each computer move runs as:
+     think → show the choice → move step by step → hold on the result. */
   let G = null;
   const ENG = {};
+  const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const T = { think: 850, pre: 750, hop: 240, card: 650, gap: 650, hold: 1500, special: 1700, dice: 1150 };
   function gLater(fn, ms) { const g = G; const t = setTimeout(() => { if (G === g && S.tab === "play") fn(); }, ms); g.timers.push(t); }
+  const wait = ms => new Promise(res => gLater(res, ms));
   function gStop() { if (G) { G.timers.forEach(clearTimeout); G.timers = []; } }
-  function gDraw() { if (S.tab === "play" && G) { $("#layerIn").innerHTML = play(); } }
+  const buzz = p => { if (navigator.vibrate) navigator.vibrate(p); };
+  /* Timed effects survive a redraw: the view asks how far along an effect is and resumes it from there. */
+  const fxOn = k => { if (G) G.fx[k] = performance.now(); };
+  const fxT = (k, dur) => { const t0 = G.fx[k]; if (t0 == null) return -1; const t = performance.now() - t0; return t < dur ? Math.round(t) : -1; };
+  function stamp(text, tone = "") { G.stamp = { text, tone }; fxOn("stamp"); gLater(gDraw, 1520); }
+  async function think(cast, ms = T.think) { G.thinking = true; G.thinkCast = cast || G.cast; gDraw(); await wait(ms + rnd(350)); G.thinking = false; }
+  const banner = (text, me) => `<p class="gm-banner${me ? " me" : ""}" role="status">${text}</p>`;
+  const lastLine = text => `<p class="gm-last">${text ? `<span>Last move</span> ${text}` : ""}</p>`;
+
+  /* Redraw, then slide anything that changed place (seeds, cards, the sowing hand) from where it was. */
+  function gDraw() {
+    if (S.tab !== "play" || !G) return;
+    const root = $("#layerIn"), first = new Map();
+    if (!REDUCED) $$("[data-fid]", root).forEach(el => first.set(el.dataset.fid, el.getBoundingClientRect()));
+    const hs = $(".wh-hand", root), sl = hs ? hs.scrollLeft : 0;
+    root.innerHTML = play();
+    const h2 = $(".wh-hand", root); if (h2 && sl) h2.scrollLeft = sl;
+    if (!REDUCED) flip(root, first);
+  }
+  function flip(root, first) {
+    $$("[data-fid]", root).forEach(el => {
+      const b = el.getBoundingClientRect(); let a = first.get(el.dataset.fid);
+      if (!a && el.dataset.from) { const src = $(el.dataset.from, root); if (src) a = src.getBoundingClientRect(); }
+      if (!a || !a.width || !b.width) return;
+      let dx = a.left + a.width / 2 - b.left - b.width / 2, dy = a.top + a.height / 2 - b.top - b.height / 2;
+      if (Math.abs(dx) < 1.5 && Math.abs(dy) < 1.5) return;
+      const dur = +el.dataset.dur || 380, svg = el.ownerSVGElement;
+      let frames;
+      if (svg) {
+        const m = svg.getScreenCTM(); dx /= m.a; dy /= m.d;
+        frames = [{ transform: `translate(${dx}px,${dy}px)` }];
+        if (el.dataset.hop) frames.push({ transform: `translate(${dx / 2}px,${dy / 2 - .34}px)` });
+        frames.push({ transform: "translate(0px,0px)" });
+      } else frames = [{ transform: `translate(${dx}px,${dy}px) scale(${a.width / b.width})` }, { transform: "translate(0px,0px) scale(1)" }];
+      try { el.animate(frames, { duration: dur, easing: "cubic-bezier(.3,.7,.3,1)", composite: "add" }); } catch (_) {}
+    });
+  }
   function gStart(id, o) {
     gStop();
-    G = { id, o, timers: [], over: null, started: false, keep: G && G.id === id ? G.st : null, cast: lead(o.level), stats: { market: 0, oppPicked: 0, caught: 0, maxCap: 0, margin: 0, caps: 0 }, say: null };
+    G = { id, o, timers: [], over: null, started: false, keep: G && G.id === id ? G.st : null, cast: lead(o.level), stats: { market: 0, oppPicked: 0, caught: 0, maxCap: 0, margin: 0, caps: 0 }, say: null, fx: {}, stamp: null, thinking: false, thinkCast: null };
     G.st = ENG[id].init(o, G.keep);
     S.tab = "play"; render(); toTop();
-    ENG[id].begin && ENG[id].begin();
     gLater(() => { if (!G.say) { say("start"); gDraw(); } }, 350);
+    ENG[id].begin && ENG[id].begin();
   }
   function gEnd(result, title, sub) {
     if (G.over) return;
     const r = rec(G.id); r[result]++; saveJ("nysc-games", GREC);
-    gStop();
+    gStop(); G.thinking = false;
     const a = award({ id: G.id, result, win: result === "w", level: G.o.level, s: G.stats, o: G.o });
     G.over = { result, title, sub, a, quote: pick(LINES[G.o.level][result === "w" ? "meWin" : result === "l" ? "cpuWin" : "draw"]) };
     gDraw();
     sfx(result === "w" ? "win" : result === "l" ? "lose" : "draw");
-    if (a.promoted) setTimeout(() => sfx("level"), 900);
-    if (navigator.vibrate) navigator.vibrate(result === "w" ? [30, 60, 30, 60, 60] : 40);
+    if (a.promoted) setTimeout(() => sfx("level"), 1100);
+    buzz(result === "w" ? [30, 60, 30, 60, 60] : 40);
   }
   function play() {
     const m = GMETA[G.id], lv = LEVELS.find(l => l[0] === G.o.level)[1];
     let html = `<div class="gm-top"><button class="qz-back" type="button" data-gm="leave">Games</button><b>${m.name}</b>${soundBtn()}<span class="gm-lv">${lv}</span></div>`;
     html += opBar();
     html += ENG[G.id].view(G.st);
+    const sT = G.stamp ? fxT("stamp", 1500) : -1;
+    if (sT >= 0 && !G.over) html += `<div class="gm-stamp ${G.stamp.tone}" style="--t:-${sT}ms" aria-hidden="true">${G.stamp.text}</div>`;
     if (G.over) {
       const o = G.over, conf = o.result === "w" ? `<div class="gm-confetti" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="left:${5 + i * 5.2}%;animation-delay:${(i % 6) * .12}s;background:${["#2b895c", "#e3b324", "#d64545", "#3b7dd8"][i % 4]}"></i>`).join("")}</div>` : "";
       html += `<div class="gm-over" role="alertdialog" aria-modal="true" aria-labelledby="gmOverT">${conf}<div>
@@ -1560,7 +1717,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (cmd === "quit") { closeSheet(); return gAction("exit"); }
     if (cmd === "sound") {
-      SND.on = !SND.on; saveJ("nysc-sound", SND.on); if (SND.on) sfx("tap") || sfx("place");
+      SND.on = !SND.on; saveJ("nysc-sound", SND.on); if (SND.on) sfx("tap");
       $$(".snd").forEach(b => { b.innerHTML = SND.on ? SPK.on : SPK.off; b.setAttribute("aria-pressed", SND.on); b.setAttribute("aria-label", SND.on ? "Sound on. Tap to mute" : "Sound off. Tap to turn on"); });
       return;
     }
@@ -1568,6 +1725,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- X & O ---------- */
   const XO_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const XO_SQ = ["the top-left corner", "the top middle", "the top-right corner", "the middle left", "the centre", "the middle right", "the bottom-left corner", "the bottom middle", "the bottom-right corner"];
   const xoWin = b => { for (const l of XO_LINES) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return { w: b[l[0]], line: l }; return b.every(Boolean) ? { w: "draw" } : null; };
   function xoMinimax(b, me) {
     const r = xoWin(b);
@@ -1585,44 +1743,63 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   ENG.xo = {
     init(o, keep) {
       const starter = keep ? (keep.starter === "X" ? "O" : "X") : "X";
-      return { b: Array(9).fill(""), turn: starter, starter, score: keep ? keep.score : { you: 0, cpu: 0, draw: 0 }, line: null, round: keep ? keep.round + 1 : 1 };
+      return { b: Array(9).fill(""), turn: starter, starter, score: keep ? keep.score : { you: 0, cpu: 0, draw: 0 }, line: null, round: keep ? keep.round + 1 : 1, pick: -1, last: -1, msg: "" };
     },
-    begin() { if (G.st.turn === "O") gLater(() => ENG.xo.cpu(), 450); },
+    begin() { if (G.st.turn === "O") this.cpu(); },
     view(st) {
-      const mark = (v, i) => v === "X"
-        ? `<svg viewBox="0 0 40 40"><path d="M10 10l20 20M30 10L10 30" stroke="#0d6d3f" stroke-width="5" stroke-linecap="round"/></svg>`
-        : v === "O" ? `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="none" stroke="#c4561a" stroke-width="5"/></svg>` : "";
-      const status = G.over ? "Round over" : st.turn === "X" ? "Your turn · you are X" : `${G.cast.name} is thinking…`;
-      return `<div class="xo-score"><div><span>You</span><b>${st.score.you}</b></div><div><span>Draws</span><b>${st.score.draw}</b></div><div><span>${G.cast.name}</span><b>${st.score.cpu}</b></div></div>
-        <p class="gm-status ${st.turn === "X" && !G.over ? "me" : ""}">Round ${st.round} · ${status}</p>
-        <div class="card xo-board">${st.b.map((v, i) => `<button type="button" class="xo-cell${st.line && st.line.includes(i) ? " win" : ""}${st.last === i ? " new" : ""}" data-g="${i}" ${v || st.turn !== "X" || G.over ? "disabled" : ""} aria-label="Square ${i + 1}${v ? ", " + v : ""}">${mark(v, i)}</button>`).join("")}</div>`;
+      const name = G.cast.name, me = st.turn === "X" && !G.over, cpu = st.turn === "O" && !G.over;
+      const mark = (v, i) => {
+        if (!v) return "";
+        const t = i === st.last ? fxT("mark", 520) : -1, a = t >= 0 ? ` class="draw" style="--t:-${t}ms"` : "";
+        return v === "X" ? `<svg viewBox="0 0 40 40"${a}><path pathLength="1" d="M10 10l20 20"/><path pathLength="1" d="M30 10L10 30"/></svg>` : `<svg viewBox="0 0 40 40"${a}><circle pathLength="1" cx="20" cy="20" r="11" transform="rotate(-90 20 20)"/></svg>`;
+      };
+      let strike = "";
+      if (st.line) {
+        const p = i => [(i % 3) + .5, Math.floor(i / 3) + .5], [x1, y1] = p(st.line[0]), [x2, y2] = p(st.line[2]), ux = (x2 - x1) / 2 * .3, uy = (y2 - y1) / 2 * .3, t = fxT("strike", 900);
+        strike = `<svg class="xo-strike${t >= 0 ? " draw" : ""}" viewBox="0 0 3 3" ${t >= 0 ? `style="--t:-${t}ms"` : ""} aria-hidden="true"><line pathLength="1" x1="${x1 - ux}" y1="${y1 - uy}" x2="${x2 + ux}" y2="${y2 + uy}"/></svg>`;
+      }
+      const prompt = G.over || st.turn === "-" ? "Round over" : me ? "Your turn · tap an empty square" : st.pick >= 0 ? `${name} picks this square` : `${name} is thinking…`;
+      return `<div class="xo-score"><div class="${me ? "on" : ""}"><span>You · X</span><b>${st.score.you}</b></div><div><span>Draws</span><b>${st.score.draw}</b></div><div class="${cpu ? "on" : ""}"><span>${name} · O</span><b>${st.score.cpu}</b></div></div>
+        ${banner(`Round ${st.round} · ${prompt}`, me)}
+        <div class="card xo-board">${st.b.map((v, i) => `<button type="button" class="xo-cell${st.line && st.line.includes(i) ? " win" : ""}${st.pick === i ? " pick" : ""}${st.last === i && !st.line ? " last" : ""}" data-g="${i}" ${v || !me ? "disabled" : ""} aria-label="Square ${i + 1}${v ? ", " + v : ""}">${mark(v, i)}</button>`).join("")}${strike}</div>
+        ${lastLine(st.msg)}`;
     },
     act(i) {
       const st = G.st; i = +i;
       if (G.over || st.turn !== "X" || st.b[i]) return;
-      G.started = true; st.b[i] = "X"; st.last = i; sfx("place"); if (navigator.vibrate) navigator.vibrate(8);
-      if (!this.check()) { st.turn = "O"; gDraw(); gLater(() => this.cpu(), 380 + rnd(250)); }
+      G.started = true; st.b[i] = "X"; st.last = i; st.msg = `You played ${XO_SQ[i]}`; fxOn("mark"); sfx("place"); buzz(8);
+      if (!this.check()) { st.turn = "O"; gDraw(); this.cpu(); }
     },
-    cpu() {
-      const st = G.st, b = st.b, free = b.map((v, i) => v ? -1 : i).filter(i => i >= 0), lv = G.o.level;
+    async cpu() {
+      const st = G.st, b = st.b, lv = G.o.level, name = G.cast.name;
+      await think();
+      const free = b.map((v, i) => v ? -1 : i).filter(i => i >= 0);
       const finder = who => { for (const l of XO_LINES) { const vals = l.map(i => b[i]); if (vals.filter(v => v === who).length === 2 && vals.includes("")) return l[vals.indexOf("")]; } return -1; };
+      const winAt = finder("O"), blockAt = finder("X");
       let i;
       if (lv === "hard") i = free.length === 9 ? pick([0, 2, 6, 8, 4]) : xoMinimax(b.slice(), true).i;
       else if (lv === "medium") {
-        i = finder("O"); if (i < 0) i = finder("X");
+        i = winAt; if (i < 0) i = blockAt;
         if (i < 0 || Math.random() < .15) i = !b[4] && Math.random() < .6 ? 4 : pick(free);
-      } else { i = Math.random() < .25 && finder("O") >= 0 ? finder("O") : pick(free); }
-      b[i] = "O"; st.last = i; G.started = true; sfx("place");
+      } else { i = Math.random() < .25 && winAt >= 0 ? winAt : pick(free); }
+      /* A one-line reason for the move, shown as the move summary. */
+      const after = b.slice(); after[i] = "O";
+      const threats = XO_LINES.filter(l => { const v = l.map(k => after[k]); return v.filter(x => x === "O").length === 2 && v.includes(""); }).length;
+      const lineWins = XO_LINES.some(l => l.includes(i) && l.every(k => after[k] === "O"));
+      const blocks = XO_LINES.some(l => l.includes(i) && l.filter(k => b[k] === "X").length === 2);
+      const why = lineWins ? "completed three in a row" : blocks ? "blocked your row" : threats >= 2 ? "set up two ways to win" : i === 4 ? "took the centre" : [0, 2, 6, 8].includes(i) ? "took a corner" : "took a side square";
+      st.pick = i; sfx("tick"); gDraw(); await wait(T.pre);
+      st.pick = -1; b[i] = "O"; st.last = i; G.started = true; fxOn("mark"); sfx("place");
+      st.msg = `${name} ${why}`;
       if (!this.check()) { st.turn = "X"; gDraw(); }
     },
     check() {
-      const st = G.st, r = xoWin(st.b);
+      const st = G.st, r = xoWin(st.b), name = G.cast.name;
       if (!r) return false;
-      st.line = r.line || null;
-      if (r.w === "X") { st.score.you++; gDraw(); gLater(() => gEnd("w", "Three in a row!", `Series: you ${st.score.you} · ${G.cast.name} ${st.score.cpu}`), 500); }
-      else if (r.w === "O") { st.score.cpu++; gDraw(); gLater(() => gEnd("l", `${G.cast.name} got three in a row`, `Series: you ${st.score.you} · ${G.cast.name} ${st.score.cpu}`), 500); }
-      else { st.score.draw++; gDraw(); gLater(() => gEnd("d", "It's a draw", G.o.level === "hard" ? `A draw against ${G.cast.name} is a good result.` : `Series: you ${st.score.you} · ${G.cast.name} ${st.score.cpu}`), 400); }
-      st.turn = "-";
+      st.line = r.line || null; st.turn = "-"; if (st.line) fxOn("strike");
+      if (r.w === "X") { st.score.you++; gDraw(); gLater(() => gEnd("w", "Three in a row!", `Series: you ${st.score.you} · ${name} ${st.score.cpu}`), T.hold); }
+      else if (r.w === "O") { st.score.cpu++; gDraw(); gLater(() => gEnd("l", `${name} got three in a row`, `Series: you ${st.score.you} · ${name} ${st.score.cpu}`), T.hold); }
+      else { st.score.draw++; st.msg += " · board full"; gDraw(); gLater(() => gEnd("d", "It's a draw", G.o.level === "hard" ? `A draw against ${name} is a good result.` : `Series: you ${st.score.you} · ${name} ${st.score.cpu}`), T.hold - 300); }
       return true;
     }
   };
@@ -1663,58 +1840,104 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (side === 1) { let v = -999; for (const m of moves) { const r = ayoMove(pits, store, 1, m); v = Math.max(v, ayoSearch(r.p, r.store, 0, depth - 1, a, b)); a = Math.max(a, v); if (a >= b) break; } return v; }
     let v = 999; for (const m of moves) { const r = ayoMove(pits, store, 0, m); v = Math.min(v, ayoSearch(r.p, r.store, 1, depth - 1, a, b)); b = Math.min(b, v); if (a >= b) break; } return v;
   }
+  const AYO_SEEDS = [["#f7f4ea", "#a9a493"], ["#f8dc63", "#b98a12"], ["#ea6257", "#8e1f1b"], ["#6aa5ee", "#1f4f9c"], ["#86d692", "#2c7a3c"]];
+  const AYO_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${AYO_SEEDS.map(([a, b], k) => `<radialGradient id="sd${k}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`).join("")}<radialGradient id="ayoHole" cx=".5" cy=".68" r=".62"><stop offset="0" stop-color="#7d5226"/><stop offset="1" stop-color="#3f2409"/></radialGradient></defs></svg>`;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
   ENG.ayo = {
-    init(o) { return { pits: Array(12).fill(4), store: [0, 0], turn: o.first === "cpu" ? 1 : 0, busy: false, hot: -1, caps: [], quiet: 0, msg: "" }; },
-    begin() { if (G.st.turn === 1) gLater(() => this.cpu(), 650); },
+    init(o) { return { pits: Array(12).fill(4), store: [0, 0], turn: o.first === "cpu" ? 1 : 0, busy: false, hot: -1, from: -1, caps: [], quiet: 0, msg: "", sel: -1, land: -1, pcaps: [], ppath: [], pgot: 0, hand: null }; },
+    begin() { if (G.st.turn === 1) { G.st.busy = true; this.cpu(); } },
     view(st) {
-      const seeds = n => { let h = ""; const show = Math.min(n, 14); for (let k = 0; k < show; k++) { const a = k * 2.4, r = show === 1 ? 0 : 3.2 + 1.35 * Math.sqrt(k); h += `<circle cx="${20 + Math.cos(a) * r * (n > 8 ? 1.05 : 1.25)}" cy="${20 + Math.sin(a) * r * (n > 8 ? 1.05 : 1.25)}" r="2.6"/>`; } return h; };
-      const legal = st.turn === 0 && !st.busy && !G.over ? ayoLegal(st.pits, 0) : [];
-      const pit = i => `<button type="button" class="ayo-pit${legal.includes(i) ? " can" : ""}${st.hot === i ? " hot" : ""}${st.caps.includes(i) ? " cap" : ""}" data-g="${i}" ${legal.includes(i) ? "" : "disabled"} aria-label="${own(0, i) ? "Your" : G.cast.name + "'s"} pit, ${st.pits[i]} seeds"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" class="hole"/><g class="seeds">${seeds(st.pits[i])}</g></svg><span>${st.pits[i]}</span></button>`;
-      const status = G.over ? "Game over" : st.busy ? (st.turn === 0 ? "Sowing…" : `${G.cast.name} is sowing…`) : st.turn === 0 ? (legal.length ? "Your turn · tap one of your pits" : "") : `${G.cast.name} is thinking…`;
-      return `<div class="ayo-store top"><span>${G.cast.name}</span><b>${st.store[1]}</b></div>
-        <div class="ayo-board">
-          <div class="ayo-row">${[11, 10, 9, 8, 7, 6].map(pit).join("")}</div>
-          <div class="ayo-row">${[0, 1, 2, 3, 4, 5].map(pit).join("")}</div>
-        </div>
-        <div class="ayo-store"><span>You</span><b>${st.store[0]}</b></div>
-        <p class="gm-status ${st.turn === 0 && !st.busy && !G.over ? "me" : ""}">${st.msg || status}</p>
-        <p class="gm-hint">First to 25 wins · sowing goes anticlockwise →</p>`;
-    },
-    act(i) { const st = G.st; i = +i; if (st.turn !== 0 || st.busy || G.over || !ayoLegal(st.pits, 0).includes(i)) return; G.started = true; this.run(0, i); },
-    run(side, i) {
-      const st = G.st, r = ayoMove(st.pits, st.store, side, i);
-      st.busy = true; st.msg = ""; st.caps = []; st.pits[i] = 0; st.hot = i; gDraw();
-      let k = 0;
-      const stepT = r.path.length > 14 ? 60 : 105;
-      const step = () => {
-        if (k < r.path.length) { const pos = r.path[k++]; st.pits[pos]++; st.hot = pos; gDraw(); sfx("seed"); if (navigator.vibrate) navigator.vibrate(3); return gLater(step, stepT); }
-        st.pits = r.before.slice();
-        if (r.caps.length) {
-          st.caps = r.caps; const got = r.caps.reduce((s, c) => s + r.before[c], 0);
-          st.msg = side === 0 ? `You captured ${got}!` : `${G.cast.name} captured ${got}`; if (side === 0) G.stats.maxCap = Math.max(G.stats.maxCap, got); say(side === 0 ? "meCap" : "cpuCap"); sfx("capture"); gDraw();
-          if (navigator.vibrate) navigator.vibrate(side === 0 ? [20, 40, 20] : 30);
-          return gLater(() => { st.pits = r.p; st.store = r.store; st.caps = []; st.quiet = 0; this.after(side); }, 700);
+      const name = G.cast.name, me = st.turn === 0 && !st.busy && !G.over;
+      const legal = me ? ayoLegal(st.pits, 0) : [];
+      const seeds = (n, i) => {
+        let h = ""; const show = Math.min(n, 16), sp = n > 8 ? 1.02 : 1.22, dT = st.hot === i ? fxT("drop", 340) : -1;
+        for (let k = 0; k < show; k++) {
+          const a = k * 2.4 + i, r = show === 1 ? 0 : 3.1 + 1.32 * Math.sqrt(k), last = k === show - 1 && dT >= 0;
+          h += `<circle${last ? ` class="drop" style="--t:-${dT}ms"` : ""} cx="${(20 + Math.cos(a) * r * sp).toFixed(1)}" cy="${(20 + Math.sin(a) * r * sp).toFixed(1)}" r="2.75" fill="url(#sd${(k + i * 2) % 5})"/>`;
         }
-        st.pits = r.p; st.store = r.store; st.quiet++; this.after(side);
+        return h;
       };
-      gLater(step, 140);
+      const pit = i => {
+        const can = legal.includes(i), prev = st.sel >= 0;
+        const cls = [can ? "can" : "", prev && st.ppath.includes(i) ? "path" : "", st.sel === i ? "sel" : "", st.from === i ? "from" : "", st.hot === i ? "hot" : "", prev && st.land === i ? "land" : "", st.caps.includes(i) || (prev && st.pcaps.includes(i)) ? "cap" : ""].filter(Boolean).join(" ");
+        return `<button type="button" class="ayo-pit ${cls}" data-g="${i}" ${can ? "" : "disabled"} aria-label="${own(0, i) ? "Your" : name + "'s"} pit, ${plural(st.pits[i], "seed")}${st.sel === i ? ". Tap again to sow" : ""}"><span class="n">${st.pits[i]}</span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="url(#ayoHole)"/><circle cx="20" cy="20" r="18.5" class="rim"/><g>${seeds(st.pits[i], i)}</g></svg>${st.hand && st.hand.pos === i && st.hand.n > 0 ? `<span class="ayo-hand" data-fid="hand" data-dur="210"><b>${st.hand.n}</b></span>` : ""}${st.sel === i ? `<em>Tap again</em>` : ""}</button>`;
+      };
+      const tray = (n, side) => {
+        let h = ""; for (let k = 0; k < Math.min(n, 48); k++) { const row = Math.floor(k / 16); h += `<circle cx="${14 + (k % 16) * 11.4 + (row % 2 ? 5 : 0)}" cy="${8 + row * 7}" r="3.1" fill="url(#sd${(k * 3 + side) % 5})"/>`; }
+        const t = fxT("store" + side, 600);
+        return `<div class="ayo-tray${t >= 0 ? " pop" : ""}" ${t >= 0 ? `style="--t:-${t}ms"` : ""}><svg viewBox="0 0 200 30" aria-hidden="true"><rect x="1" y="1" width="198" height="28" rx="14" fill="url(#ayoHole)" stroke="rgb(0 0 0 / .3)"/>${h}</svg></div>`;
+      };
+      const prompt = G.over ? "Game over"
+        : st.sel >= 0 ? `${plural(st.pits[st.sel], "seed")} · the last one lands in the green pit${st.pgot ? ` and captures ${st.pgot}` : ""} · tap again to sow`
+        : me ? "Your turn · tap one of your pits to preview a move"
+        : st.turn === 0 ? "Sowing your seeds…" : st.hand ? `${name} is sowing…` : st.from >= 0 ? `${name} picks this pit` : `${name} is thinking…`;
+      return `${AYO_DEFS}<div class="ayo-side${st.turn === 1 && !G.over ? " on" : ""}"><span>${name} captured</span><b>${st.store[1]}</b></div>
+        <div class="ayo-board">
+          ${tray(st.store[1], 1)}
+          <div class="ayo-row top">${[11, 10, 9, 8, 7, 6].map(pit).join("")}</div>
+          <div class="ayo-row bot">${[0, 1, 2, 3, 4, 5].map(pit).join("")}</div>
+          ${tray(st.store[0], 0)}
+        </div>
+        <div class="ayo-side${st.turn === 0 && !G.over ? " on" : ""}"><span>You captured</span><b>${st.store[0]}</b></div>
+        ${banner(prompt, me)}
+        ${lastLine(st.msg)}
+        <p class="gm-hint">First to 25 wins · seeds travel → along your row, then ← along ${name}'s</p>`;
+    },
+    /* First tap previews the move (path, landing pit, any capture); a second tap on the same pit plays it. */
+    act(i) {
+      const st = G.st; i = +i;
+      if (st.turn !== 0 || st.busy || G.over || !ayoLegal(st.pits, 0).includes(i)) return;
+      if (st.sel !== i) {
+        const r = ayoMove(st.pits, st.store, 0, i);
+        Object.assign(st, { sel: i, ppath: r.path, land: r.path[r.path.length - 1], pcaps: r.caps, pgot: r.caps.reduce((s, c) => s + r.before[c], 0) });
+        sfx("tap"); buzz(5); return gDraw();
+      }
+      G.started = true; this.run(0, i);
+    },
+    async run(side, i) {
+      const st = G.st, r = ayoMove(st.pits, st.store, side, i), n = st.pits[i], name = G.cast.name;
+      Object.assign(st, { busy: true, sel: -1, land: -1, pcaps: [], ppath: [], pgot: 0, caps: [], hot: -1, from: i });
+      if (side === 1) { st.msg = `${name} chose a pit with ${plural(n, "seed")}`; sfx("tick"); gDraw(); await wait(T.pre + 250); }
+      st.pits[i] = 0; st.hand = { pos: i, n }; sfx("scoop"); gDraw(); await wait(420);
+      const stepT = n > 12 ? 200 : n > 7 ? 250 : 310;
+      for (const pos of r.path) {
+        st.hand.pos = pos; st.hand.n--; st.pits[pos]++; st.hot = pos; fxOn("drop"); gDraw(); sfx("seed"); buzz(3);
+        await wait(stepT);
+      }
+      st.hand = null; st.pits = r.before.slice();
+      const who = side === 0 ? "You" : name, landed = own(side, r.path[r.path.length - 1]) ? (side === 0 ? "your own side" : "their own side") : (side === 0 ? `${name}'s side` : "your side");
+      if (r.caps.length) {
+        const got = r.caps.reduce((s, c) => s + r.before[c], 0);
+        st.caps = r.caps; st.msg = `${who} sowed ${n} and captured ${plural(got, "seed")} from ${plural(r.caps.length, "pit")}`;
+        if (side === 0) G.stats.maxCap = Math.max(G.stats.maxCap, got);
+        say(side === 0 ? "meCap" : "cpuCap"); sfx("capture"); stamp(`+${got} captured`, side === 0 ? "ok" : "bad"); buzz(side === 0 ? [20, 40, 20] : 30);
+        gDraw(); await wait(T.hold + 200);
+        st.pits = r.p; st.store = r.store; st.caps = []; st.quiet = 0; fxOn("store" + side); sfx("collect"); gDraw(); await wait(700);
+      } else {
+        st.pits = r.p; st.store = r.store; st.quiet++;
+        st.msg = `${who} sowed ${plural(n, "seed")} · the last one landed on ${landed} · no capture`;
+        gDraw(); await wait(T.gap);
+      }
+      this.after(side);
     },
     after(side) {
-      const st = G.st; st.busy = false; st.hot = -1;
+      const st = G.st, name = G.cast.name; st.hot = -1; st.from = -1;
       const left = st.pits.reduce((a, b) => a + b, 0);
       const nextSide = 1 - side;
       if (st.store[0] > 24 || st.store[1] > 24 || (st.store[0] === 24 && st.store[1] === 24)) return this.finish();
       if (!ayoLegal(st.pits, nextSide).length) {
         const mineLeft = st.pits.slice(0, 6).reduce((x, y) => x + y, 0), cpuLeft = left - mineLeft;
         st.store[0] += mineLeft; st.store[1] += cpuLeft; st.pits = Array(12).fill(0);
-        return this.finish(`${nextSide === 0 ? "You" : G.cast.name} had no move left, so the last ${left} seed${left === 1 ? "" : "s"} went to ${mineLeft ? "you" : G.cast.name}.`);
+        return this.finish(`${nextSide === 0 ? "You" : name} had no move left, so the last ${plural(left, "seed")} went to ${mineLeft ? "you" : name}.`);
       }
       if (st.quiet > 60 && left < 10) { for (let j = 0; j < 12; j++) st.store[j < 6 ? 0 : 1] += st.pits[j]; st.pits = Array(12).fill(0); return this.finish("The seeds were going round and round, so each side kept its own."); }
-      st.turn = nextSide; gDraw();
-      if (nextSide === 1) gLater(() => this.cpu(), 450 + rnd(250));
+      st.turn = nextSide;
+      if (nextSide === 1) this.cpu(); else { st.busy = false; sfx("turn"); gDraw(); }
     },
-    cpu() {
-      const st = G.st, moves = ayoLegal(st.pits, 1), lv = G.o.level;
+    async cpu() {
+      const st = G.st, lv = G.o.level;
+      await think();
+      const moves = ayoLegal(st.pits, 1);
       let m;
       if (lv === "easy") m = pick(moves);
       else if (lv === "medium") {
@@ -1728,9 +1951,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       G.started = true; this.run(1, m);
     },
     finish(extra = "") {
-      const st = G.st, [y, c] = st.store; G.stats.margin = y - c; gDraw();
-      const sub = `${extra ? extra + " " : ""}Final score: you ${y} · ${G.cast.name} ${c}.`;
-      gLater(() => y > c ? gEnd("w", `You out-sowed ${G.cast.name}`, sub) : y < c ? gEnd("l", `${G.cast.name} took more seeds`, sub) : gEnd("d", "Level on seeds", sub), 400);
+      const st = G.st, [y, c] = st.store, name = G.cast.name; G.stats.margin = y - c; st.busy = true; gDraw();
+      const sub = `${extra ? extra + " " : ""}Final score: you ${y} · ${name} ${c}.`;
+      gLater(() => y > c ? gEnd("w", `You out-sowed ${name}`, sub) : y < c ? gEnd("l", `${name} took more seeds`, sub) : gEnd("d", "Level on seeds", sub), T.hold - 400);
     }
   };
 
@@ -1738,13 +1961,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const WSHAPES = ["circle", "triangle", "cross", "square", "star"];
   const WNAME = { circle: "Circle", triangle: "Triangle", cross: "Cross", square: "Square", star: "Star", whot: "Whot" };
   const WSPECIAL = { 1: "Hold on", 2: "Pick two", 5: "Pick three", 8: "Suspension", 14: "General market", 20: "Whot" };
+  const WORDER = { circle: 0, triangle: 1, cross: 2, square: 3, star: 4, whot: 5 };
+  const LC_WINDOW = 5000; /* time to call "Last card!" before the rival plays */
   function whotDeck() {
     const d = [], nums = { circle: [1,2,3,4,5,7,8,10,11,12,13,14], triangle: [1,2,3,4,5,7,8,10,11,12,13,14], cross: [1,2,3,5,7,10,11,13,14], square: [1,2,3,5,7,10,11,13,14], star: [1,2,3,4,5,7,8] };
     Object.entries(nums).forEach(([s, ns]) => ns.forEach(n => d.push({ s, n })));
     for (let k = 0; k < 5; k++) d.push({ s: "whot", n: 20 });
+    d.forEach((c, i) => c.id = i);
     return shuffle(d);
   }
-  const wShape = (s, cls = "") => ({
+  const wSort = h => h.sort((a, b) => (WORDER[a.s] - WORDER[b.s]) || a.n - b.n);
+  const wShape = s => ({
     circle: `<circle cx="20" cy="20" r="11"/>`,
     triangle: `<path d="M20 8.5l12 21H8z"/>`,
     cross: `<path d="M16 7h8v9h9v8h-9v9h-8v-9H7v-8h9z"/>`,
@@ -1752,107 +1979,151 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     star: `<path d="M20 6.5l4 8.6 9.4 1.1-7 6.4 1.9 9.3L20 27.2l-8.3 4.7 1.9-9.3-7-6.4 9.4-1.1z"/>`
   })[s] || "";
   const wCount = h => h.reduce((t, c) => t + (c.s === "star" ? c.n * 2 : c.n), 0);
+  const W_BACK = `<span class="wh-back"><em>Whot</em></span>`;
   function wCard(c, extra = "", attrs = "") {
     if (!c) return "";
-    const face = c.s === "whot"
-      ? `<span class="wh-w">WHOT</span><span class="wh-n big">20</span>`
-      : `<svg viewBox="0 0 40 40" class="wh-shape">${wShape(c.s)}</svg>`;
-    return `<button type="button" class="wh-card ${extra}" ${attrs} aria-label="${WNAME[c.s]} ${c.n}${WSPECIAL[c.n] ? ", " + WSPECIAL[c.n] : ""}"><span class="wh-n tl">${c.n}</span>${face}<span class="wh-n br">${c.n}</span></button>`;
+    const sm = c.s === "whot" ? "" : `<svg viewBox="0 0 40 40">${wShape(c.s)}</svg>`;
+    const face = c.s === "whot" ? `<span class="wh-w">Whot</span>` : `<svg viewBox="0 0 40 40" class="wh-shape">${wShape(c.s)}</svg>`;
+    return `<button type="button" class="wh-card ${extra}" ${attrs} aria-label="${WNAME[c.s]} ${c.n}${WSPECIAL[c.n] ? ", " + WSPECIAL[c.n] : ""}"><span class="wh-n tl">${c.n}${sm}</span>${face}<span class="wh-n br">${c.n}${sm}</span></button>`;
   }
   ENG.whot = {
     init(o) {
-      const deck = whotDeck(), hands = [deck.splice(0, o.deal), deck.splice(0, o.deal)];
-      let top = deck.findIndex(c => !WSPECIAL[c.n]); const pile = deck.splice(top, 1);
-      return { market: deck, pile, hands, turn: 0, need: null, choosing: false, msg: "", weak: {}, last: null, flash: "" };
+      const deck = whotDeck(), hands = [wSort(deck.splice(0, o.deal)), deck.splice(0, o.deal)];
+      const top = deck.findIndex(c => !WSPECIAL[c.n]), pile = deck.splice(top, 1);
+      return { market: deck, pile, hands, turn: 0, need: null, needBy: 0, choosing: false, busy: false, msg: "", weak: {}, lastBy: null, lcDue: false, cpuForgot: false, mk: false };
     },
-    begin() { G.st.msg = "Your turn · match the shape or number"; gDraw(); },
+    begin() {},
     top() { return G.st.pile[G.st.pile.length - 1]; },
     canPlay(c) { const st = G.st, t = this.top(); if (c.s === "whot") return true; if (st.need) return c.s === st.need; return c.s === t.s || c.n === t.n; },
     view(st) {
-      const t = this.top(), myTurn = st.turn === 0 && !G.over && !st.choosing, fl = st.flash; st.flash = false;
-      const hand = st.hands[0].map((c, i) => wCard(c, myTurn && this.canPlay(c) ? "can" : myTurn ? "no" : "", `data-g="p${i}" ${myTurn && this.canPlay(c) ? "" : "disabled"}`)).join("");
-      const backs = Math.min(st.hands[1].length, 12);
-      return `<div class="wh-opp"><div class="wh-backs">${Array.from({ length: backs }, () => `<i></i>`).join("")}</div><span>${G.cast.name} · <b>${st.hands[1].length}</b> card${st.hands[1].length === 1 ? "" : "s"}${st.hands[1].length === 1 && !st.cpuForgot ? ' <em class="lc">Last card!</em>' : ""}</span></div>
-        <div class="wh-table">
-          <button type="button" class="wh-market" data-g="m" ${myTurn ? "" : "disabled"} aria-label="Go to market, ${st.market.length} cards"><span class="wh-back"></span><span class="wh-back"></span><b>${st.market.length}</b><small>Go to market</small></button>
-          <div class="wh-pile">${wCard(t, "top" + (fl ? " flash" : ""), "disabled")}${st.need ? `<span class="wh-need"><svg viewBox="0 0 40 40">${wShape(st.need)}</svg>Play ${WNAME[st.need]}</span>` : ""}</div>
+      const name = G.cast.name, t = this.top(), me = st.turn === 0 && !st.busy && !G.over && !st.choosing;
+      const mine = st.hands[0], opp = st.hands[1], canAny = me && mine.some(c => this.canPlay(c));
+      const hand = mine.map((c, i) => { const ok = me && this.canPlay(c); return wCard(c, me ? (ok ? "can" : "no") : "", `data-g="p${i}" data-fid="c${c.id}" data-from=".wh-market" data-dur="520" ${ok ? "" : "disabled"}`); }).join("");
+      const shown = opp.slice(0, 14);
+      const fan = shown.map((c, k) => `<i data-fid="c${c.id}" data-from=".wh-market" data-dur="520" style="--k:${k - (shown.length - 1) / 2}">${W_BACK}</i>`).join("");
+      const lcT = st.lcDue ? fxT("lc", LC_WINDOW) : -1, needT = fxT("need", 500);
+      const match = st.need
+        ? `<span>${st.needBy === 1 ? name + " called" : "You called"}</span><svg viewBox="0 0 40 40">${wShape(st.need)}</svg><b>${WNAME[st.need]}</b><span>only (or Whot)</span>`
+        : t.s === "whot" ? `<span>Whot · waiting for a shape</span>`
+        : `<span>Match</span><svg viewBox="0 0 40 40">${wShape(t.s)}</svg><b>${WNAME[t.s]}</b><span>or</span><b class="num">${t.n}</b>`;
+      const prompt = G.over ? "Game over"
+        : st.choosing ? "You played Whot · call a shape"
+        : lcT >= 0 ? `Quick! Tap ‘Last card!’ before ${name} plays`
+        : me ? (canAny ? "Your turn · play a raised card, or go to market" : "No matching card · tap the market to pick one")
+        : st.turn === 0 ? "Your card is in play…"
+        : G.thinking ? `${name} is thinking…` : `${name}'s turn`;
+      return `<div class="wh-felt">
+          <div class="wh-fan">${fan}</div>
+          <p class="wh-oppn">${name} · <b>${opp.length}</b> card${opp.length === 1 ? "" : "s"}${opp.length === 1 && !st.cpuForgot ? ' <em class="lc">Last card!</em>' : ""}</p>
+          <div class="wh-mid">
+            <button type="button" class="wh-market${me && !canAny ? " must" : ""}${st.mk ? " cue" : ""}" data-g="m" ${me ? "" : "disabled"} aria-label="Go to market, ${st.market.length} cards left">${W_BACK}${W_BACK}<b>${st.market.length}</b><small>Market</small></button>
+            <div class="wh-pile">${wCard(t, "top", `disabled data-fid="c${t.id}" data-dur="${T.card - 150}" ${st.lastBy === 1 ? 'data-from=".wh-fan"' : ""}`)}</div>
+          </div>
+          <p class="wh-match${needT >= 0 ? " pop" : ""}">${match}</p>
+          ${st.choosing ? `<div class="wh-choose"><p>You played Whot. Call a shape:</p><div>${WSHAPES.map(s => `<button type="button" data-g="c${s}" aria-label="${WNAME[s]}"><svg viewBox="0 0 40 40">${wShape(s)}</svg><span>${WNAME[s]}</span></button>`).join("")}</div></div>` : ""}
         </div>
-        <p class="gm-status ${myTurn ? "me" : ""}">${st.msg}</p>
-        ${st.choosing ? `<div class="wh-choose"><p>You played Whot. Call a shape:</p><div>${WSHAPES.map(s => `<button type="button" data-g="c${s}" aria-label="${WNAME[s]}"><svg viewBox="0 0 40 40">${wShape(s)}</svg><span>${WNAME[s]}</span></button>`).join("")}</div></div>` : ""}
-        ${st.lcDue ? `<button type="button" class="wh-lc" data-g="lc">Last card!</button>` : ""}
-        ${st.cpuForgot && st.turn === 0 && !G.over ? `<button type="button" class="wh-catch" data-g="catch">${G.cast.name} didn't call ‘Last card’ · Catch!</button>` : ""}
-        <div class="wh-handhead"><b>Your hand · ${st.hands[0].length}</b><span>Count ${wCount(st.hands[0])}</span></div>
-        <div class="wh-hand">${hand}</div>`;
+        ${banner(prompt, me || st.choosing || lcT >= 0)}
+        ${lastLine(st.msg)}
+        <div class="wh-slot">${st.lcDue && !G.over ? `<button type="button" class="wh-lc" data-g="lc"><span>Last card!</span>${lcT >= 0 ? `<i style="--t:-${lcT}ms"></i>` : ""}</button>` : ""}${st.cpuForgot && me ? `<button type="button" class="wh-catch" data-g="catch">Catch ${name}! No ‘Last card’ call</button>` : ""}</div>
+        <div class="wh-handhead"><b>Your hand · ${mine.length}</b><span>Count ${wCount(mine)}</span></div>
+        <div class="wh-hand" style="--n:${mine.length};--m:${Math.max(mine.length - 1, 1)}">${hand}</div>`;
     },
     act(a) {
       const st = G.st;
       if (G.over) return;
-      if (a === "lc") { if (st.lcDue) { st.lcDue = false; st.msg = "You called ‘Last card!’"; sfx("special"); if (navigator.vibrate) navigator.vibrate(15); gDraw(); } return; }
-      if (a === "catch") {
-        if (st.cpuForgot && st.turn === 0) { st.cpuForgot = false; G.stats.caught = 1; this.draw(1, 2); if (G.over) return; say("caught"); sfx("capture"); st.msg = `Caught! ${G.cast.name} didn't call ‘Last card’ · picks two`; gDraw(); }
-        return;
+      if (a === "lc") { if (st.lcDue) { st.lcDue = false; st.msg = "You called ‘Last card!’"; sfx("lastcard"); buzz(15); stamp("Last card!", "ok"); gDraw(); } return; }
+      if (st.busy) return;
+      if (a === "catch") { if (st.cpuForgot && st.turn === 0 && !st.choosing) this.catchOpp(); return; }
+      if (st.choosing) {
+        if (a[0] !== "c" || !WNAME[a.slice(1)]) return;
+        st.choosing = false; st.need = a.slice(1); st.needBy = 0; st.msg = `You played Whot and called ${WNAME[st.need]}`; fxOn("need"); sfx("special");
+        return this.pass(0);
       }
-      if (a[0] === "c" && st.choosing) { st.choosing = false; st.need = a.slice(1); st.msg = `You called ${WNAME[st.need]}`; return this.pass(0); }
-      if (st.turn !== 0 || st.choosing) return;
-      G.started = true;
-      st.cpuForgot = false;
-      if (a === "m") { G.stats.market++; this.draw(0, 1); st.msg = "You went to market"; const t = this.top(); st.weak[st.need || t.s] = 1; return this.pass(0); }
+      if (st.turn !== 0) return;
+      G.started = true; st.cpuForgot = false;
+      if (a === "m") return this.toMarket();
       const i = +a.slice(1), c = st.hands[0][i];
       if (!c || !this.canPlay(c)) return;
       delete st.weak[c.s];
       this.playCard(0, i);
     },
+    /* Take k cards from the market. Returns how many were taken; ends the game if the market runs dry. */
     draw(side, k) {
       const st = G.st; let got = 0;
+      const refill = () => { if (!st.market.length && st.pile.length > 1) { const top = st.pile.pop(); st.market = shuffle(st.pile); st.pile = [top]; } };
       for (let j = 0; j < k; j++) {
-        if (!st.market.length) { const top = st.pile.pop(); st.market = shuffle(st.pile); st.pile = [top]; }
-        if (!st.market.length) break;
+        refill(); if (!st.market.length) break;
         st.hands[side].push(st.market.pop()); got++;
-        if (side === 0 && st.hands[0].length > 1) st.lcDue = false;
+        if (side === 0) { wSort(st.hands[0]); if (st.hands[0].length > 1) st.lcDue = false; }
+        else if (st.hands[1].length > 1) st.cpuForgot = false;
       }
-      if (!st.market.length && !G.over) { const top = st.pile.pop(); st.market = shuffle(st.pile); st.pile = [top]; if (!st.market.length) this.dry(); }
+      refill(); if (!st.market.length && !G.over) this.dry();
       return got;
     },
-    dry() {
-      const st = G.st, y = wCount(st.hands[0]), c = wCount(st.hands[1]);
-      const sub = `Market ran dry. Your count ${y}, ${G.cast.name} ${c}.`;
-      y < c ? gEnd("w", "Lowest count wins it", sub) : y > c ? gEnd("l", `${G.cast.name} had the lower count`, sub) : gEnd("d", "Same count", sub);
+    /* Deal picked cards one at a time so each one is seen leaving the market. */
+    async deal(side, k) {
+      for (let j = 0; j < k; j++) { const got = this.draw(side, 1); if (G.over) return; if (!got) break; sfx("draw"); gDraw(); await wait(450); }
     },
-    playCard(side, i) {
-      const st = G.st, c = st.hands[side].splice(i, 1)[0], who = side === 0 ? "You" : G.cast.name, other = 1 - side;
-      st.pile.push(c); st.need = null; st.flash = true; sfx("card");
-      if (navigator.vibrate) navigator.vibrate(side === 0 ? 8 : 0);
+    dry() {
+      const st = G.st, y = wCount(st.hands[0]), c = wCount(st.hands[1]), name = G.cast.name;
+      const sub = `Market ran dry. Your count ${y}, ${name} ${c}.`;
+      y < c ? gEnd("w", "Lowest count wins it", sub) : y > c ? gEnd("l", `${name} had the lower count`, sub) : gEnd("d", "Same count", sub);
+    },
+    async toMarket() {
+      const st = G.st, t = this.top(); st.busy = true; G.stats.market++; st.weak[st.need || t.s] = 1;
+      this.draw(0, 1); if (G.over) return;
+      sfx("draw"); st.msg = "You went to market and picked one card"; gDraw();
+      await wait(T.gap + 250); this.pass(0);
+    },
+    async catchOpp() {
+      const st = G.st, name = G.cast.name; st.busy = true; st.cpuForgot = false; G.stats.caught = 1;
+      say("caught"); sfx("capture"); stamp("Caught!", "ok"); st.msg = `You caught ${name} · no ‘Last card’ call, so ${name} picks two`; gDraw();
+      await wait(1000); await this.deal(1, 2); if (G.over) return;
+      st.busy = false; gDraw();
+    },
+    async playCard(side, i) {
+      const st = G.st, c = st.hands[side].splice(i, 1)[0], me = side === 0, name = G.cast.name, who = me ? "You" : name, other = 1 - side;
+      st.busy = true; st.pile.push(c); st.need = null; st.lastBy = side; sfx("card"); if (me) buzz(8);
+      const label = c.s === "whot" ? "Whot 20" : `${WNAME[c.s]} ${c.n}`;
       if (!st.hands[side].length) {
-        st.msg = `${who} played the last card`; gDraw();
-        return gLater(() => side === 0 ? gEnd("w", "Check up! You finished first", `${G.cast.name} still had ${st.hands[1].length} card${st.hands[1].length === 1 ? "" : "s"}.`) : gEnd("l", `${G.cast.name} finished first`, `You still had ${st.hands[0].length} card${st.hands[0].length === 1 ? "" : "s"}.`), 500);
+        st.msg = `${who} played ${label} · that was the last card`; gDraw(); await wait(T.hold);
+        return me ? gEnd("w", "Check up! You finished first", `${name} still had ${plural(st.hands[1].length, "card")}.`) : gEnd("l", `${name} finished first`, `You still had ${plural(st.hands[0].length, "card")}.`);
       }
-      const name = `${c.s === "whot" ? "Whot" : WNAME[c.s] + " " + c.n}`;
-      let again = false, msg = `${who} played ${name}`;
-      if (c.n === 1) { again = true; msg += " · Hold on"; }
-      else if (c.n === 8) { again = true; msg += " · Suspension"; }
-      if ([2, 5, 14].includes(c.n)) { sfx("special"); if (side === 1) say(c.n === 2 ? "pick" : c.n === 5 ? "pick3" : "general"); else G.stats.oppPicked += c.n === 2 ? 2 : c.n === 5 ? 3 : 1; }
-      if (c.n === 2) { this.draw(other, 2); again = true; msg += ` · ${side === 0 ? G.cast.name + " picks" : "you pick"} two`; }
-      else if (c.n === 5) { this.draw(other, 3); again = true; msg += ` · ${side === 0 ? G.cast.name + " picks" : "you pick"} three`; }
-      else if (c.n === 14) { this.draw(other, 1); again = true; msg += " · General market"; }
-      if (G.over) return;
+      let again = false; st.msg = `${who} played ${label}`;
       if (c.n === 20) {
-        if (side === 0) { st.choosing = true; st.msg = "Call a shape"; return gDraw(); }
-        st.need = this.cpuShape(); msg = `${G.cast.name} played Whot · calls ${WNAME[st.need]}`;
-      }
-      if (side === 0 && st.hands[0].length === 1) st.lcDue = true;
-      if (side === 1 && st.hands[1].length === 1) {
+        if (me) { if (st.hands[0].length === 1) st.lcDue = true; st.choosing = true; st.busy = false; return gDraw(); }
+        stamp("Whot!", "bad"); gDraw(); await wait(T.card + 500);
+        st.need = this.cpuShape(); st.needBy = 1; st.msg = `${name} played Whot and called ${WNAME[st.need]} · you must play a ${WNAME[st.need]}`; fxOn("need"); sfx("special"); gDraw(); await wait(T.gap);
+      } else if (WSPECIAL[c.n]) {
+        again = true;
+        const k = { 2: 2, 5: 3, 14: 1 }[c.n] || 0;
+        st.msg += ` · ${WSPECIAL[c.n]}: ` + (k ? `${me ? name + " picks" : "you pick"} ${["", "one", "two", "three"][k]}` : `${me ? name + " misses" : "you miss"} a turn`);
+        if (k) { if (me) G.stats.oppPicked += k; else say(c.n === 2 ? "pick" : c.n === 5 ? "pick3" : "general"); }
+        stamp(WSPECIAL[c.n], me ? "ok" : "bad"); sfx("special"); gDraw(); await wait(T.special);
+        if (k) { await this.deal(other, k); if (G.over) return; await wait(300); }
+      } else { gDraw(); await wait(T.card); }
+      if (me && st.hands[0].length === 1) st.lcDue = true;
+      if (!me && st.hands[1].length === 1) {
         st.cpuForgot = Math.random() < { easy: .5, medium: .25, hard: 0 }[G.o.level];
-        if (!st.cpuForgot) { msg += " · Last card!"; say("lastcard"); }
+        if (!st.cpuForgot) { st.msg += ` · ${name} calls ‘Last card!’`; say("lastcard"); sfx("lastcard"); gDraw(); await wait(1000); }
       }
-      st.msg = again ? msg + (side === 0 ? " · play again" : "") : msg;
-      if (again) { gDraw(); if (side === 1) gLater(() => this.cpu(), 750); return; }
+      if (again) {
+        if (me) { st.busy = false; st.msg += " · play again"; return gDraw(); }
+        gDraw(); await wait(T.gap); return this.cpu();
+      }
       this.pass(side);
     },
-    pass(side) {
+    async pass(side) {
       const st = G.st; if (G.over) return;
-      st.turn = 1 - side; gDraw();
-      if (st.turn === 1) gLater(() => this.cpu(), st.lcDue ? 2600 : 700 + rnd(300));
-      else if (!st.msg.includes("Your turn")) { st.msg += st.msg ? " · your turn" : "Your turn"; gDraw(); }
+      st.turn = 1 - side; st.busy = st.turn === 1;
+      if (st.turn === 0) { sfx("turn"); return gDraw(); }
+      if (st.lcDue) {
+        /* The rival waits here, with a visible countdown, so there is time to call "Last card!". */
+        fxOn("lc"); gDraw();
+        for (let t = 0; st.lcDue && t < LC_WINDOW; t += 100) await wait(100);
+        gDraw(); await wait(450);
+      } else gDraw();
+      this.cpu();
     },
     cpuShape() {
       const st = G.st, h = st.hands[1].filter(c => c.s !== "whot"), lv = G.o.level;
@@ -1862,17 +2133,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (lv === "hard") { const hurt = shapes.filter(s => st.weak[s]); if (hurt.length) return hurt[0]; }
       return shapes[0];
     },
-    cpu() {
-      const st = G.st, h = st.hands[1], lv = G.o.level;
+    async cpu() {
+      const st = G.st, h = st.hands[1], lv = G.o.level, name = G.cast.name;
       if (G.over || st.turn !== 1) return;
       if (st.lcDue) {
-        st.lcDue = false; this.draw(0, 2); if (G.over) return;
-        say("penalty"); sfx("warn"); if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
-        st.msg = "You didn't call ‘Last card!’ · you pick two"; gDraw();
-        return gLater(() => this.cpu(), 1100);
+        st.lcDue = false; say("penalty"); sfx("warn"); buzz([40, 60, 40]); stamp("Pick two", "bad");
+        st.msg = "You didn't call ‘Last card!’ in time · you pick two"; gDraw();
+        await wait(T.special - 400); await this.deal(0, 2); if (G.over) return; await wait(T.gap);
       }
+      await think();
       const playable = h.map((c, i) => ({ c, i })).filter(x => this.canPlay(x.c));
-      if (!playable.length) { this.draw(1, 1); st.msg = `${G.cast.name} went to market`; if (!G.over) this.pass(1); return; }
+      if (!playable.length) {
+        st.mk = true; st.msg = `${name} has no matching card · goes to market`; sfx("tick"); gDraw(); await wait(1100);
+        st.mk = false; await this.deal(1, 1); if (G.over) return;
+        st.msg = `${name} had no matching card · picked one from the market`; gDraw(); await wait(T.gap);
+        return this.pass(1);
+      }
       let choice;
       if (lv === "easy") choice = pick(playable);
       else {
@@ -1893,7 +2169,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
 
   /* ---------- Ludo ----------
-     15×15 board. Track = 52 squares clockwise from red's start. Progress p: -1 base, 0–50 track, 51–55 home column, 56 home. */
+     15×15 board, drawn turned half-way round so your base sits bottom-left.
+     Track = 52 squares clockwise from red's start. Progress p: -1 base, 0–50 track, 51–55 home column, 56 home. */
   const LTRACK = [[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],[13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14],[6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6]];
   const LCOL = {
     red:    { start: 0,  fill: "#d64545", soft: "#f8dcdc", base: [0, 0], home: [[1,7],[2,7],[3,7],[4,7],[5,7]], end: [6.62, 7.5], name: "Red" },
@@ -1903,32 +2180,40 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   };
   const LSAFE = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
   const LSLOTS = [[2, 2], [4, 2], [2, 4], [4, 4]];
+  const LSTAR = "M0-11l3.2 6.6 7.3.9-5.4 5 1.4 7.2L0 4.2l-6.5 3.5 1.4-7.2-5.4-5 7.3-.9z";
   const lTrackIdx = (pl, p) => (LCOL[pl.c].start + p) % 52;
+  const lRot = ([x, y]) => [+(15 - x).toFixed(2), +(15 - y).toFixed(2)];
   function lXY(pl, t, k) {
     const C = LCOL[pl.c];
-    if (t.p < 0) return [C.base[0] + LSLOTS[k][0], C.base[1] + LSLOTS[k][1]];
-    if (t.p <= 50) { const [x, y] = LTRACK[lTrackIdx(pl, t.p)]; return [x + .5, y + .5]; }
-    if (t.p <= 55) { const [x, y] = C.home[t.p - 51]; return [x + .5, y + .5]; }
-    return C.end;
+    if (t.p < 0) return lRot([C.base[0] + LSLOTS[k][0], C.base[1] + LSLOTS[k][1]]);
+    if (t.p <= 50) { const [x, y] = LTRACK[lTrackIdx(pl, t.p)]; return lRot([x + .5, y + .5]); }
+    if (t.p <= 55) { const [x, y] = C.home[t.p - 51]; return lRot([x + .5, y + .5]); }
+    return lRot(C.end);
   }
   let LBOARD = "";
   function lBoard() {
     if (LBOARD) return LBOARD;
-    let h = `<rect x="0" y="0" width="15" height="15" rx=".5" fill="#fff"/>`;
+    let h = `<rect x="0" y="0" width="15" height="15" rx=".6" fill="#fff"/>`;
     Object.values(LCOL).forEach(C => {
       const [bx, by] = C.base;
-      h += `<rect x="${bx}" y="${by}" width="6" height="6" fill="${C.fill}"/><rect x="${bx + .8}" y="${by + .8}" width="4.4" height="4.4" rx=".6" fill="#fff"/>`;
-      LSLOTS.forEach(([sx, sy]) => h += `<circle cx="${bx + sx}" cy="${by + sy}" r=".62" fill="${C.soft}" stroke="${C.fill}" stroke-width=".08"/>`);
+      h += `<rect x="${bx + .12}" y="${by + .12}" width="5.76" height="5.76" rx=".75" fill="${C.fill}"/><rect x="${bx + .85}" y="${by + .85}" width="4.3" height="4.3" rx=".85" fill="#fff"/>`;
+      LSLOTS.forEach(([sx, sy]) => h += `<circle cx="${bx + sx}" cy="${by + sy}" r=".66" fill="${C.soft}" stroke="${C.fill}" stroke-width=".1"/>`);
       C.home.forEach(([x, y]) => h += `<rect x="${x}" y="${y}" width="1" height="1" fill="${C.fill}"/>`);
       const [sx, sy] = LTRACK[C.start]; h += `<rect x="${sx}" y="${sy}" width="1" height="1" fill="${C.fill}"/>`;
     });
     LTRACK.forEach(([x, y]) => h += `<rect x="${x}" y="${y}" width="1" height="1" fill="none" stroke="#c9d2cd" stroke-width=".04"/>`);
     Object.values(LCOL).forEach(C => C.home.forEach(([x, y]) => h += `<rect x="${x}" y="${y}" width="1" height="1" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".04"/>`));
-    [8, 21, 34, 47].forEach(i => { const [x, y] = LTRACK[i]; h += `<path transform="translate(${x + .5} ${y + .5}) scale(.034)" d="M0-11l3.2 6.6 7.3.9-5.4 5 1.4 7.2L0 4.2l-6.5 3.5 1.4-7.2-5.4-5 7.3-.9z" fill="#b9c4be"/>`; });
     h += `<path d="M6 6L7.5 7.5 6 9z" fill="${LCOL.red.fill}"/><path d="M6 6h3L7.5 7.5z" fill="${LCOL.green.fill}"/><path d="M9 6v3L7.5 7.5z" fill="${LCOL.yellow.fill}"/><path d="M6 9h3L7.5 7.5z" fill="${LCOL.blue.fill}"/>`;
+    h = `<g transform="rotate(180 7.5 7.5)">${h}</g>`;
+    /* Safe squares: grey stars on the track, white stars on the coloured start squares. */
+    [...LSAFE].forEach(i => { const [x, y] = lRot([LTRACK[i][0] + .5, LTRACK[i][1] + .5]); h += `<path transform="translate(${x} ${y}) scale(.034)" d="${LSTAR}" fill="${i % 13 ? "#b9c4be" : "#fff"}" fill-opacity="${i % 13 ? 1 : .8}"/>`; });
     return (LBOARD = h);
   }
-  const DIE = n => { const P = { 1: [[2,2]], 2: [[1,1],[3,3]], 3: [[1,1],[2,2],[3,3]], 4: [[1,1],[3,1],[1,3],[3,3]], 5: [[1,1],[3,1],[2,2],[1,3],[3,3]], 6: [[1,1],[3,1],[1,2],[3,2],[1,3],[3,3]] }[n] || []; return `<svg viewBox="0 0 4 4">${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".38"/>`).join("")}</svg>`; };
+  /* A real six-sided dice: a 3D cube that is thrown in, tumbles, bounces and settles on its number. */
+  const DIE_ROT = { 1: [0, 0], 2: [90, 0], 3: [0, -90], 4: [0, 90], 5: [-90, 0], 6: [0, 180] };
+  const DIE_PIPS = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+  const DIE_FACES = [1, 2, 3, 4, 5, 6].map(n => `<i class="f${n}">${DIE_PIPS[n].map(p => `<b style="grid-area:${Math.ceil(p / 3)}/${(p - 1) % 3 + 1}"></b>`).join("")}</i>`).join("");
+  const die3 = (n, rollT) => { const [rx, ry] = DIE_ROT[n] || DIE_ROT[6]; return `<span class="die3"><span class="die-sh"></span><span class="cube${rollT >= 0 ? " roll" : ""}" style="--rx:${rx}deg;--ry:${ry}deg;${rollT >= 0 ? `--t:-${rollT}ms` : ""}">${DIE_FACES}</span></span>`; };
 
   ENG.ludo = {
     init(o) {
@@ -1936,32 +2221,52 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const players = cols.map((c, i) => ({ c, me: i === 0, t: Array.from({ length: o.seeds }, () => ({ p: -1 })) }));
       const rivals = o.opp === 3 ? [helper(o.level, 0), lead(o.level), helper(o.level, 1)] : [lead(o.level)];
       players.slice(1).forEach((pl, k) => { pl.cast = rivals[k]; pl.name = rivals[k].name; });
-      return { players, turn: 0, die: 0, rolling: false, phase: "roll", moves: [], msg: "Your turn · tap the dice", sixes: 0, hop: null, hit: null };
+      return { players, turn: 0, die: 0, phase: "roll", moves: [], msg: "", sixes: 0, hop: null, hit: null, picked: null, dest: null, flyIds: null, again: false };
     },
     begin() {},
+    rivalsAt(pi, idx) { return G.st.players.some((op, oi) => oi !== pi && op.t.some(ot => ot.p >= 0 && ot.p <= 50 && lTrackIdx(op, ot.p) === idx)); },
     view(st) {
-      const me = st.players[st.turn].me, canTap = me && st.phase === "pick" && !G.over;
+      const cur = st.players[st.turn], me = cur.me && !G.over, C = LCOL[cur.c], d = st.die;
+      const canTap = me && st.phase === "pick";
+      const showFor = canTap ? st.moves : st.picked != null ? [st.picked] : [];
+      /* Where each movable seed would land (red = it would knock a rival back). */
+      let marks = "";
+      showFor.forEach(k => {
+        const t = cur.t[k], np = t.p === -1 ? 0 : t.p + d, [x, y] = lXY(cur, { p: np }, k);
+        const cap = np <= 50 && !LSAFE.has(lTrackIdx(cur, np)) && this.rivalsAt(st.turn, lTrackIdx(cur, np));
+        marks += `<g${canTap ? ` class="lt can" data-g="${k}"` : ""}><circle cx="${x}" cy="${y}" r=".47" class="ld-tgt" stroke="${cap ? "#d92d2d" : C.fill}"/><circle cx="${x}" cy="${y}" r=".14" fill="${cap ? "#d92d2d" : C.fill}"/>${canTap ? `<circle cx="${x}" cy="${y}" r=".7" fill="transparent"/>` : ""}</g>`;
+      });
+      if (st.dest) marks += `<circle cx="${st.dest.xy[0]}" cy="${st.dest.xy[1]}" r=".47" class="ld-tgt" stroke="${st.dest.c}"/>`;
       const groups = {};
       st.players.forEach((pl, pi) => pl.t.forEach((t, k) => { const xy = lXY(pl, t, k); const key = xy.join(","); (groups[key] = groups[key] || []).push({ pl, pi, t, k, xy }); }));
-      let toks = "";
+      const toks = [];
       Object.values(groups).forEach(g => g.forEach((o, j) => {
-        const n = g.length, off = n > 1 && o.t.p >= 0 ? (j - (n - 1) / 2) * .26 : 0;
-        const x = o.xy[0] + off, y = o.xy[1] - (n > 1 && o.t.p >= 0 ? .08 : 0), C = LCOL[o.pl.c];
-        const movable = canTap && o.pi === st.turn && st.moves.includes(o.k);
-        toks += `<g class="lt${movable ? " can" : ""}${st.hop && st.hop.pi === o.pi && st.hop.k === o.k ? " hop" : ""}" ${movable ? `data-g="${o.k}" role="button" tabindex="0" aria-label="Move ${C.name} seed ${o.k + 1}"` : ""}>
-          ${movable ? `<circle cx="${x}" cy="${y}" r=".62" class="ring" stroke="${C.fill}"/>` : ""}
-          <circle cx="${x}" cy="${y + .07}" r=".4" fill="rgb(0 0 0 / .18)"/>
-          <circle cx="${x}" cy="${y}" r=".4" fill="${C.fill}" stroke="#fff" stroke-width=".09"/>
-          <circle cx="${x}" cy="${y}" r=".16" fill="#fff" fill-opacity=".55"/>
-          ${movable ? `<circle cx="${x}" cy="${y}" r=".75" fill="transparent"/>` : ""}</g>`;
+        const n = g.length, stacked = n > 1 && o.t.p >= 0, off = stacked ? (j - (n - 1) / 2) * .26 : 0;
+        const x = +(o.xy[0] + off).toFixed(2), y = +(o.xy[1] - (stacked ? .08 : 0)).toFixed(2), Cc = LCOL[o.pl.c], fid = `t${o.pi}_${o.k}`;
+        const shown = o.pi === st.turn && showFor.includes(o.k), tap = shown && canTap;
+        const hop = !!st.hop && st.hop.pi === o.pi && st.hop.k === o.k, fly = !!st.flyIds && st.flyIds.includes(fid);
+        toks.push([hop ? 2 : shown ? 1 : 0, `<g class="lt${tap ? " can" : ""}" data-fid="${fid}" data-dur="${fly ? 750 : T.hop - 30}"${hop ? ' data-hop="1"' : ""}${tap ? ` data-g="${o.k}" role="button" tabindex="0" aria-label="Move ${Cc.name} seed ${o.k + 1}"` : ""}>
+          ${shown ? `<circle cx="${x}" cy="${y}" r=".62" class="ring" stroke="${Cc.fill}"/>` : ""}
+          <ellipse cx="${x}" cy="${y + .1}" rx=".42" ry=".4" fill="rgb(0 0 0 / .22)"/>
+          <circle cx="${x}" cy="${y}" r=".41" fill="${Cc.fill}" stroke="#fff" stroke-width=".1"/>
+          <circle cx="${x}" cy="${y}" r=".27" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".05"/>
+          <path transform="translate(${x} ${y}) scale(.017)" d="${LSTAR}" fill="#fff"/>
+          ${tap ? `<circle cx="${x}" cy="${y}" r=".75" fill="transparent"/>` : ""}</g>`]);
       }));
-      const cur = st.players[st.turn], C = LCOL[cur.c];
-      const chips = st.players.map((pl, i) => { const home = pl.t.filter(t => t.p === 56).length; return `<span class="ld-chip${i === st.turn ? " on" : ""}" style="--c:${LCOL[pl.c].fill}"><i></i>${pl.me ? "You" : pl.name}<b>${home}/${pl.t.length}</b></span>`; }).join("");
+      toks.sort((a, b) => a[0] - b[0]);
+      const hitT = st.hit ? fxT("hit", 800) : -1;
+      const chips = st.players.map((pl, i) => { const home = pl.t.filter(t => t.p === 56).length; return `<span class="ld-chip${i === st.turn && !G.over ? " on" : ""}" style="--c:${LCOL[pl.c].fill}"><i></i>${pl.me ? "You" : pl.name}<b>${home}/${pl.t.length}</b></span>`; }).join("");
+      const go = me && st.phase === "roll", name = cur.me ? "You" : cur.name;
+      const prompt = G.over ? "Game over"
+        : st.phase === "rolling" ? (cur.me ? "Rolling…" : `${name} is rolling…`)
+        : go ? (st.again ? "Roll again! Tap the dice" : "Your turn · tap the dice")
+        : canTap ? `You rolled ${d} · tap a seed, or its landing spot`
+        : cur.me ? `You rolled ${d}` : st.phase === "roll" ? `${name}'s turn` : `${name} rolled ${d}`;
       return `<div class="ld-chips">${chips}</div>
-        <div class="ld-wrap"><svg class="ld-board" viewBox="-.1 -.1 15.2 15.2">${lBoard()}${st.hit ? `<circle cx="${st.hit[0]}" cy="${st.hit[1]}" r=".9" class="ld-hit"/>` : ""}${toks}</svg></div>
-        <div class="ld-bar">
-          <button type="button" class="ld-die${st.rolling ? " rolling" : ""}${me && st.phase === "roll" && !G.over ? " go" : ""}" data-g="roll" ${me && st.phase === "roll" && !G.over ? "" : "disabled"} style="--c:${C.fill}" aria-label="${st.die ? "Dice shows " + st.die + ". " : ""}${me && st.phase === "roll" ? "Roll the dice" : ""}">${st.die ? DIE(st.die) : `<span>Roll</span>`}</button>
-          <p class="gm-status ${me && !G.over ? "me" : ""}">${st.msg}</p>
+        <div class="ld-wrap"><svg class="ld-board" viewBox="-.1 -.1 15.2 15.2">${lBoard()}${marks}${hitT >= 0 ? `<circle cx="${st.hit[0]}" cy="${st.hit[1]}" r=".9" class="ld-hit" style="--t:-${hitT}ms"/>` : ""}${toks.map(t => t[1]).join("")}</svg></div>
+        <div class="ld-bar" style="--c:${C.fill}">
+          <button type="button" class="ld-tray${go ? " go" : ""}" data-g="roll" ${go ? "" : "disabled"} aria-label="${d ? "Dice shows " + d + ". " : ""}${go ? "Roll the dice" : ""}">${die3(d, st.phase === "rolling" ? fxT("dice", T.dice) : -1)}${go ? `<small>Tap to roll</small>` : ""}</button>
+          <div class="ld-txt">${banner(prompt, me)}${lastLine(st.msg)}</div>
         </div>`;
     },
     act(a) {
@@ -1971,69 +2276,75 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (st.phase === "pick" && st.moves.includes(+a)) return this.move(+a);
     },
     legal(pl, d) { return pl.t.map((t, k) => ({ t, k })).filter(({ t }) => t.p === -1 ? d === 6 : t.p < 56 && t.p + d <= 56).map(x => x.k); },
-    roll() {
-      const st = G.st; st.phase = "rolling"; st.rolling = true; let n = 0; sfx("dice");
-      const spin = () => {
-        st.die = 1 + rnd(6); gDraw();
-        if (++n < 7) return gLater(spin, 55);
-        st.rolling = false; this.rolled();
-      };
-      spin();
+    async roll() {
+      const st = G.st; st.phase = "rolling"; st.die = 1 + rnd(6); st.flyIds = null; fxOn("dice"); sfx("dice"); gDraw();
+      await wait(T.dice + 150);
+      st.phase = "wait"; this.rolled();
     },
-    rolled() {
-      const st = G.st, pl = st.players[st.turn], d = st.die;
-      if (navigator.vibrate && pl.me) navigator.vibrate(10);
+    async rolled() {
+      const st = G.st, pl = st.players[st.turn], d = st.die, name = pl.me ? "You" : pl.name;
+      if (pl.me) buzz(10);
       st.moves = this.legal(pl, d);
-      const name = pl.me ? "You" : pl.name;
       if (d === 6) st.sixes++; else st.sixes = 0;
-      if (st.sixes === 3) { st.msg = `${name} rolled three 6s · turn lost`; st.sixes = 0; gDraw(); return gLater(() => this.next(false), 900); }
-      if (!st.moves.length) { st.msg = `${name} rolled ${d} · no move`; st.phase = "wait"; gDraw(); return gLater(() => this.next(d === 6), 850); }
-      const distinct = new Set(st.moves.map(k => pl.t[k].p));
-      if (pl.me) {
-        if (distinct.size === 1) { st.msg = `You rolled ${d}`; st.phase = "wait"; gDraw(); return gLater(() => this.move(st.moves[0]), 320); }
-        st.phase = "pick"; st.msg = `You rolled ${d} · tap a seed to move`; return gDraw();
+      if (st.sixes === 3) { st.msg = `${name} rolled three 6s in a row · turn lost`; st.sixes = 0; st.moves = []; gDraw(); await wait(T.hold); return this.next(false); }
+      if (!st.moves.length) {
+        const stuck = pl.t.every(t => t.p === -1 || t.p === 56);
+        st.msg = `${name} rolled ${d} · ${stuck ? "a 6 is needed to leave base" : "no seed can move that far"}`; gDraw(); await wait(T.hold - 200); return this.next(d === 6);
       }
-      st.msg = `${name} rolled ${d}`; st.phase = "wait"; gDraw();
-      gLater(() => this.move(this.choose(st.turn, d)), 420);
+      st.msg = `${name} rolled ${d}`;
+      if (pl.me) {
+        if (new Set(st.moves.map(k => pl.t[k].p)).size > 1) { st.phase = "pick"; return gDraw(); }
+        st.picked = st.moves[0]; gDraw(); await wait(T.pre - 150); return this.move(st.moves[0]);
+      }
+      gDraw(); await wait(800);
+      const k = this.choose(st.turn, d);
+      st.picked = k; st.msg = `${name} rolled ${d} · moving the ringed seed`; sfx("tick"); gDraw(); await wait(T.pre);
+      this.move(k);
     },
-    move(k) {
+    async move(k) {
       const st = G.st, pi = st.turn, pl = st.players[pi], t = pl.t[k], d = st.die;
-      st.phase = "anim"; st.moves = [];
-      const target = t.p === -1 ? 0 : t.p + d;
-      const hop = () => {
-        t.p = t.p === -1 ? 0 : t.p + 1; st.hop = { pi, k }; gDraw(); sfx("hop");
-        if (t.p < target) return gLater(hop, 105);
-        st.hop = null; this.land(pi, k, d);
-      };
-      hop();
+      const steps = t.p === -1 ? 1 : d;
+      st.phase = "anim"; st.moves = []; st.picked = null; st.hop = { pi, k };
+      st.dest = { xy: lXY(pl, { p: t.p === -1 ? 0 : t.p + d }, k), c: LCOL[pl.c].fill };
+      for (let s = 0; s < steps; s++) { t.p = t.p === -1 ? 0 : t.p + 1; gDraw(); sfx("hop", s); await wait(T.hop); }
+      st.hop = null; st.dest = null; this.land(pi, k, d);
     },
-    land(pi, k, d) {
-      const st = G.st, pl = st.players[pi], t = pl.t[k];
-      let bonus = d === 6, note = "";
+    async land(pi, k, d) {
+      const st = G.st, pl = st.players[pi], t = pl.t[k], who = pl.me ? "You" : pl.name;
+      let bonus = d === 6, note = "", big = false;
       if (t.p <= 50) {
         const idx = lTrackIdx(pl, t.p);
         if (!LSAFE.has(idx)) {
-          st.players.forEach((op, oi) => { if (oi === pi) return; op.t.forEach(ot => { if (ot.p >= 0 && ot.p <= 50 && lTrackIdx(op, ot.p) === idx) { ot.p = -1; bonus = true; note = pl.me ? ` · you knocked ${op.name} back!` : op.me ? " · sent your seed back to base!" : ` · hit ${op.name}`; const [x, y] = LTRACK[idx]; st.hit = [x + .5, y + .5]; if (pl.me) { G.stats.caps++; say("meCap", op.cast); } else if (op.me) say("cpuCap", pl.cast); } }); });
-          if (st.hit) { sfx("capture"); if (navigator.vibrate) navigator.vibrate(pl.me ? [20, 40, 20] : 50); gLater(() => { st.hit = null; gDraw(); }, 650); }
+          const fly = [];
+          st.players.forEach((op, oi) => { if (oi === pi) return; op.t.forEach((ot, ok) => { if (ot.p >= 0 && ot.p <= 50 && lTrackIdx(op, ot.p) === idx) {
+            ot.p = -1; fly.push(`t${oi}_${ok}`); bonus = true;
+            note = pl.me ? ` and knocked ${op.name}'s seed back to base` : op.me ? " and knocked your seed back to base" : ` and knocked ${op.name}'s seed back to base`;
+            if (pl.me) { G.stats.caps++; say("meCap", op.cast); } else if (op.me) say("cpuCap", pl.cast);
+          } }); });
+          if (fly.length) {
+            const [x, y] = LTRACK[idx]; st.hit = lRot([x + .5, y + .5]); st.flyIds = fly; big = true; fxOn("hit");
+            sfx("capture"); buzz(pl.me ? [20, 40, 20] : 50); stamp("Knocked back!", pl.me ? "ok" : "bad");
+          }
         }
       }
-      if (t.p === 56) { sfx("home"); bonus = true; note = pl.me ? " · a seed got home!" : ` · ${pl.name} got a seed home`; }
+      if (t.p === 56) { sfx("home"); bonus = true; big = true; note = pl.me ? " · a seed is home!" : " · a seed is home"; stamp("Home!", pl.me ? "ok" : ""); }
       if (pl.t.every(x => x.p === 56)) {
         if (!pl.me) G.cast = pl.cast;
-        gDraw();
-        return gLater(() => pl.me ? gEnd("w", "All your seeds are home!", st.players.length > 2 ? `You beat ${st.players.slice(1).map(p => p.name).join(", ")}.` : `You beat ${st.players[1].name}.`) : gEnd("l", `${pl.name} got home first`, `You had ${st.players.find(p => p.me).t.filter(x => x.p === 56).length} of ${pl.t.length} seeds home.`), 450);
+        st.msg = `${who} got every seed home`; gDraw(); await wait(T.hold);
+        return pl.me ? gEnd("w", "All your seeds are home!", st.players.length > 2 ? `You beat ${st.players.slice(1).map(p => p.name).join(", ")}.` : `You beat ${st.players[1].name}.`) : gEnd("l", `${pl.name} got home first`, `You had ${st.players.find(p => p.me).t.filter(x => x.p === 56).length} of ${pl.t.length} seeds home.`);
       }
-      st.msg = (pl.me ? `You moved ${d}` : `${pl.name} moved ${d}`) + note + (bonus ? (pl.me ? " · roll again" : " · rolls again") : "");
+      st.msg = `${who} moved ${d}${note}` + (bonus ? (pl.me ? " · you roll again" : ` · ${pl.name} rolls again`) : "");
       gDraw();
-      gLater(() => this.next(bonus), bonus ? 650 : 520);
+      await wait(big ? T.hold + 200 : T.gap);
+      st.hit = null; this.next(bonus);
     },
-    next(again) {
+    async next(again) {
       const st = G.st; if (G.over) return;
       if (!again) { st.turn = (st.turn + 1) % st.players.length; st.sixes = 0; }
       const pl = st.players[st.turn];
-      st.phase = "roll"; st.die = st.die;
-      if (pl.me) { st.msg = again ? st.msg : "Your turn · tap the dice"; gDraw(); }
-      else { if (!again) st.msg = `${pl.name}'s turn`; gDraw(); gLater(() => this.roll(), 520); }
+      st.phase = "roll"; st.again = again; st.picked = null;
+      if (pl.me) { if (!again) sfx("turn"); return gDraw(); }
+      gDraw(); await wait(T.gap + 150); this.roll();
     },
     choose(pi, d) {
       const st = G.st, pl = st.players[pi], moves = this.legal(pl, d), lv = G.o.level;
