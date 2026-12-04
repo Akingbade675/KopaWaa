@@ -43,6 +43,12 @@
   --pill-border: #ebd88c;
   --pill-fg: #542e17;
   --pill-icon: #b84c00;
+  --pin: #c0463b;
+  --ck-fill: #0d6c3f;
+  --ck-press: #0a5a34;
+  --ck-ring: #2b895c;
+  --ck-fg: #ffffff;
+  --ck-icon: rgb(255 255 255 / .9);
   --shadow: 0 1px 2px rgb(0 0 0 / .03), 0 4px 16px rgb(0 0 0 / .04);
   --font: "DM Sans", Inter, -apple-system, "SF Pro Text", system-ui, sans-serif;
   --title-font: Inter, "SF Pro Display", -apple-system, system-ui, sans-serif;
@@ -124,24 +130,26 @@ button { cursor: pointer; }
 
 /* Event card */
 .ev { padding: 17.3px 13.3px 21.3px; border-radius: 26px; }
-.ev-title { font-family: var(--title-font); font-size: 17px; font-weight: 700; letter-spacing: -.3px; line-height: 20px; text-transform: uppercase; }
-.ev-meta { display: grid; gap: 4px; margin-top: 3.7px; font-size: 10.9px; line-height: 16px; color: var(--muted); }
+.ev-title { font-family: var(--title-font); font-size: 17px; font-weight: 700; letter-spacing: -.3px; line-height: 21px; text-transform: uppercase; }
+.ev-meta { display: grid; gap: 5px; margin-top: 6px; font-size: 10.9px; line-height: 16px; color: var(--muted); }
 .ev-meta > p:first-child { font-family: var(--title-font); font-weight: 400; font-size: 10.55px; }
-.ev-loc { display: flex; align-items: center; gap: 6.7px; }
-.ev-loc .pin { font-size: 11px; width: 13px; line-height: 16px; flex: none; text-align: center; }
+.ev-loc { display: flex; align-items: center; gap: 6px; }
+.ev-loc .pin { width: 13px; height: 13px; flex: none; color: var(--pin); display: block; }
 .ev-rule { border: 0; border-top: 1px solid var(--divider); margin: 14px 0 0; }
 
-.checkin-wrap { margin-top: 22px; display: grid; justify-items: center; gap: 14px; }
-.checkin-btn { width: 198.7px; height: 98.7px; border: 0; border-radius: 34px; background: var(--primary); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; font-size: 12.7px; font-weight: 700; letter-spacing: .5px; box-shadow: 0 8px 18px rgb(13 108 63 / .22); transition: transform .12s, background .12s; }
-.checkin-btn svg { width: 37.3px; height: 37.3px; }
-.checkin-btn:active { transform: scale(.97); background: var(--primary-press); }
+/* Check-in: round button inside a thin outer ring, with a gap of card colour between them. */
+.checkin-wrap { margin: 40px 0 22px; display: grid; justify-items: center; gap: 14px; }
+.checkin-btn { width: 150px; height: 150px; border: 0; border-radius: 50%; background: var(--ck-fill); color: var(--ck-fg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 8px 0 0; font-size: 14.5px; font-weight: 700; letter-spacing: .1px; box-shadow: 0 0 0 9px var(--card), 0 0 0 18px var(--ck-ring); transition: transform .12s, background .12s; }
+.checkin-btn svg { width: 40px; height: 40px; color: var(--ck-icon); }
+.checkin-btn:active { transform: scale(.97); background: var(--ck-press); }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
 .checkin-btn.busy { cursor: progress; opacity: 1; }
 .checkin-btn .ring { width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgb(255 255 255 / .3); border-top-color: #fff; animation: spin .6s linear infinite; margin: 3.6px 0; }
 
-.ev-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 20px; margin-top: 0.7px; }
-.ev-head .ev-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-head { margin-top: 0.7px; }
+.ev-status { display: flex; margin-top: 4px; }
+.ev-head .ev-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .ev-pill { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 11px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; background: #fffaea; border: 1px solid #ecd78e; color: #9e5226; }
 .ev-pill::before { content: ""; width: 3.5px; height: 3.5px; border-radius: 50%; background: currentColor; }
 .ev-pill.ok { background: var(--soft); border-color: #cfe6d8; color: var(--soft-fg); }
@@ -151,6 +159,17 @@ button { cursor: pointer; }
 .ev-num .num { font-family: var(--title-font); font-size: 36px; font-weight: 800; color: #3a7e43; letter-spacing: 0; line-height: 1; margin-top: 3px; font-variant-numeric: tabular-nums; }
 .ev-when { display: flex; align-items: center; justify-content: center; gap: 4.5px; margin-top: 9px; font-size: 11.3px; line-height: 16px; color: #656665; }
 .late-pill { display: inline-flex; align-items: center; height: 21.5px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1; background: #fcf2f1; border: 1px solid #f1cfce; color: #be2b1d; }
+.late-pill.ok { background: var(--soft); border-color: #cfe6d8; color: var(--soft-fg); }
+
+/* Upcoming event row */
+.up-ev { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 76px; padding: 12px 20px 12px 16px; border-radius: 38px; text-align: left; color: inherit; }
+.up-ic { width: 42px; height: 42px; border-radius: 50%; background: var(--track); color: var(--muted); display: grid; place-items: center; flex: none; }
+.up-ic svg { width: 22px; height: 22px; }
+.up-t { flex: 1; min-width: 0; }
+.up-t b { display: block; font-family: var(--title-font); font-size: 13.5px; font-weight: 700; line-height: 18px; letter-spacing: -.1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-t span { display: block; font-size: 11.5px; line-height: 16px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-ev .chev { width: 7px; height: 13px; color: var(--muted); flex: none; }
+.up-ev .chev svg { width: 100%; height: 100%; display: block; }
 .qr-box { margin: 14px auto 0; width: min(100%, 185px); border: 1px solid #e9e9eb; border-radius: 28px; padding: 12px; background: #fff; }
 .qr-note { text-align: center; font-size: 11px; line-height: 16px; margin-top: 7.5px; color: #656665; }
 canvas.qr { display: block; width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; }
@@ -538,7 +557,9 @@ html[data-theme="dark"] {
   --primary: #1f8a57; --primary-press: #187548; --code: #4fbf85; --soft: #173826; --soft-fg: #7fd1a4;
   --warn: #f0a05a; --warn-soft: #3a2614; --danger: #ff7b7b; --danger-soft: #3a1717; --ok-dot: #4fbf85;
   --nav: #07160f; --nav-fg: #8da699; --nav-active: #a9d8c0;
-  --pill-bg: #27342c; --pill-border: #6b5a1f; --pill-fg: #eacd60; --pill-icon: #eacd60;
+  --pill-bg: #251d0b; --pill-border: #604711; --pill-fg: #c4a63e; --pill-icon: #c89b1f;
+  --pin: #f0928a;
+  --ck-fill: #2a5e44; --ck-press: #234f39; --ck-ring: #33774f; --ck-fg: #eef3f0; --ck-icon: #d7e0da;
   --shadow: none;
 }
 html[data-theme="dark"] .icon-btn { background: #121a15; border-color: #2f3a33; color: #d7e0da; box-shadow: none; }
@@ -550,8 +571,9 @@ html[data-theme="dark"] .ev-pill.ok { background: var(--soft); border-color: #24
 html[data-theme="dark"] .ev-num .ev-label, html[data-theme="dark"] .ev-when, html[data-theme="dark"] .qr-note { color: var(--muted); }
 html[data-theme="dark"] .ev-num .num { color: #5cc48b; }
 html[data-theme="dark"] .late-pill { background: #3a1717; border-color: #6b2a2a; color: #ff8a80; }
+html[data-theme="dark"] .late-pill.ok { background: var(--soft); border-color: #24513a; color: var(--soft-fg); }
+html[data-theme="dark"] .up-ic { background: #1b2a21; color: var(--muted); }
 html[data-theme="dark"] .qr-box { border-color: #2a352e; }
-html[data-theme="dark"] .checkin-btn { box-shadow: 0 8px 18px rgb(0 0 0 / .35); }
 html[data-theme="dark"] .banner.called { box-shadow: 0 0 0 4px #173826; }
 html[data-theme="dark"] .toggle { background: #33403a; }
 html[data-theme="dark"] .toast { background: #1d2a22; box-shadow: 0 10px 30px rgb(0 0 0 / .5); }
@@ -944,6 +966,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.3"/><path d="M12 7v6"/><path d="M12 16.6v.1"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.6"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.2a3.6 3.6 0 0 1 0 6.6"/><path d="M18.5 14.6a6.5 6.5 0 0 1 3 5.9"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
   };
 
@@ -1003,10 +1026,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       cleared: '<span class="ev-pill ok">Cleared</span>'
     }[S.stage] || "";
     let html = `<article class="card ev">
-      <div class="ev-head"><h3 class="ev-title">${esc(D.event)}</h3>${status}</div>
+      <div class="ev-head"><h3 class="ev-title">${esc(D.event)}</h3></div>
       <div class="ev-meta">
         <p><span style="font-variant-numeric:tabular-nums">${esc(D.time)}</span> • ${esc(TODAY_LONG)}</p>
-        <p class="ev-loc"><span class="pin" aria-hidden="true">📍</span><span>${esc(D.address)}</span></p>
+        <p class="ev-loc"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>${esc(D.address)}</span></p>
+        ${status ? `<p class="ev-status">${status}</p>` : ""}
       </div>
       <hr class="ev-rule">`;
     if (S.stage === "open") {
@@ -1018,7 +1042,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           <button class="checkin-btn busy" type="button" disabled aria-busy="true"><span class="ring" aria-hidden="true"></span><span>Checking in…</span></button>
         </div>`;
     } else {
-      const late = isLate(D.checkinAt) ? `<span aria-hidden="true">•</span><span class="late-pill">Late</span>` : "";
+      const late = `<span aria-hidden="true">•</span>` + (isLate(D.checkinAt) ? `<span class="late-pill">Late</span>` : `<span class="late-pill ok">On time</span>`);
       html += `<div class="ev-num">
           <p class="ev-label muted">Checked in · Queue #${esc(D.num)}</p>
           <div class="num">#${esc(D.num)}</div>
@@ -1041,7 +1065,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : eventCard();
     html += `</section>`;
 
-    html += `<section><h2 class="sec-title">Upcoming</h2><div class="empty-flat">No upcoming CDS events scheduled for your group.</div></section>`;
+    html += `<section><h2 class="sec-title">Upcoming</h2>
+      <button type="button" class="card up-ev" data-seg="events" aria-label="${esc(D.event)}, ${esc(TODAY_LONG)}, ${esc(D.address)}">
+        <span class="up-ic">${I.users}</span>
+        <span class="up-t"><b>${esc(D.event)}</b><span>${esc(TODAY_LONG)} • ${esc(D.address)}</span></span>
+        <span class="chev">${I.chev}</span>
+      </button></section>`;
     return html;
   }
 
